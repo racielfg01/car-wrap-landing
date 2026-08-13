@@ -27,7 +27,7 @@ export default function Navbar({ locale }: { locale: Locale }) {
     >
       <nav aria-label="Main navigation" className="container-x flex h-20 items-center justify-between">
         <a href="#home" className="font-display text-xl font-bold tracking-tight text-white">
-          APEX<span className="text-blaze">WRAP</span>
+          ICONO<span className="text-blaze">S</span>
           <span className="sr-only">{t.nav.backToTop}</span>
         </a>
 

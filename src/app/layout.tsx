@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
@@ -7,13 +7,8 @@ import Footer from "@/components/Footer";
 import { getLocale } from "@/lib/i18n";
 import { dictionaries } from "@/lib/dictionaries";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const outfit = Outfit({
+  variable: "--font-outfit",
   subsets: ["latin"],
 });
 
@@ -21,10 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = dictionaries[locale];
   return {
-    metadataBase: new URL("https://apexwrapstudio.example.com"),
+    metadataBase: new URL("https://iconos.example.com"),
     title: {
       default: t.meta.title,
-      template: "%s | Apex Wrap Studio",
+      template: "%s | Iconos",
     },
     description: t.meta.description,
     openGraph: {
@@ -42,7 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${spaceGrotesk.variable} h-full antialiased`}
+      className={`${outfit.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-onyx font-sans text-zinc-100 antialiased">
         <a

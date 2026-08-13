@@ -28,7 +28,7 @@ export default function Footer({ locale }: { locale: Locale }) {
       <div className="container-x grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-xl font-bold text-white">
-            APEX<span className="text-blaze">WRAP</span>
+            ICONO<span className="text-blaze">S</span>
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
             {t.footer.description}
@@ -40,7 +40,7 @@ export default function Footer({ locale }: { locale: Locale }) {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Apex Wrap Studio on ${social.name}`}
+                  aria-label={`Iconos on ${social.name}`}
                   className="flex h-10 w-10 items-center justify-center rounded-md border border-zinc-800 text-zinc-400 transition hover:border-blaze hover:text-blaze"
                 >
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5">
@@ -86,8 +86,8 @@ export default function Footer({ locale }: { locale: Locale }) {
               </a>
             </p>
             <p>
-              <a href="mailto:builds@apexwrap.studio" className="transition hover:text-blaze">
-                builds@apexwrap.studio
+              <a href="mailto:hola@iconos.example" className="transition hover:text-blaze">
+                hola@iconos.example
               </a>
             </p>
           </address>
@@ -96,7 +96,7 @@ export default function Footer({ locale }: { locale: Locale }) {
 
       <div className="border-t border-zinc-800/80">
         <div className="container-x flex flex-col items-center justify-between gap-3 py-6 text-xs text-zinc-400 sm:flex-row">
-          <p>© {new Date().getFullYear()} Apex Wrap Studio. {t.footer.rights}</p>
+          <p>© {new Date().getFullYear()} Iconos. {t.footer.rights}</p>
           <p>{t.footer.tagline}</p>
         </div>
       </div>

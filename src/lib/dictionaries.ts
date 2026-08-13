@@ -5,11 +5,11 @@ export type Locale = (typeof LOCALES)[number];
 
 export const en = {
   meta: {
-    title: "Apex Wrap Studio | Premium Car Wrapping & Vinyl",
+    title: "Iconos | Premium Car Wrapping & Vinyl",
     description:
-      "Certified car wrapping studio. Full wraps, color-shift finishes, PPF and fleet branding with 3M & Avery Dennison vinyl. Get a free quote today.",
+      "Every car has an icon in it. Full wraps, color-shift finishes, PPF and fleet branding that make your build unmistakable — with a written warranty.",
     ogDescription:
-      "Transform your ride with certified installers, premium vinyl and a 5-year warranty.",
+      "Premium vinyl and precision installs that make every build an identity — wrapped in Iconos signature orange.",
   },
   nav: {
     skipToContent: "Skip to content",
@@ -28,18 +28,38 @@ export const en = {
   },
   hero: {
     imgAlt:
-      "Matte gunmetal grey vinyl-wrapped sports coupe with lime rim lighting in a dark studio",
+      "Matte gunmetal grey vinyl-wrapped sports coupe with orange rim lighting in a dark studio",
     badge: "Certified 3M & Avery Dennison Installer",
-    titleA: "Transform your ride.",
-    titleB: "Wrap the ordinary.",
+    titleA: "Make your car an icon.",
+    titleB: "One precision wrap at a time.",
     subtitle:
-      "Premium vinyl wraps, color-shift finishes and paint protection — engineered, printed and installed under one roof. Factory paint stays perfect underneath.",
+      "Premium vinyl, signature color and precision installs — engineered under one roof to make everyday builds unmistakable. Factory paint stays perfect underneath.",
     cta: "Get a Free Quote",
     viewWork: "View Our Work",
     stats: [
       { value: "1,200+", label: "Vehicles wrapped" },
       { value: "12 yrs", label: "Install experience" },
       { value: "5 yr", label: "Written warranty" },
+    ],
+    carteles: [
+      {
+        tag: "Speed",
+        titleA: "Done in days,",
+        titleB: "not weeks.",
+        sub: "Streamlined bays and a set handover date from day one.",
+      },
+      {
+        tag: "Quality",
+        titleA: "Precision on",
+        titleB: "every panel.",
+        sub: "Certified installers, tucked edges, zero lifting after a year.",
+      },
+      {
+        tag: "Materials",
+        titleA: "Cast vinyl only.",
+        titleB: "5-year warranty.",
+        sub: "3M & Avery Dennison films that protect paint underneath.",
+      },
     ],
   },
   finishes: {
@@ -56,10 +76,10 @@ export const en = {
     ],
   },
   services: {
-    eyebrow: "What we do",
-    title: "Every finish. Every panel. One studio.",
+    eyebrow: "Iconic builds",
+    title: "Every finish that turns heads.",
     description:
-      "From subtle chrome deletes to full printed liveries — installed by certified professionals in a dust-free environment.",
+      "From subtle chrome deletes to full liveries — every install is a statement, backed by our signature orange and a written warranty.",
     items: [
       {
         title: "Full Color Change",
@@ -158,7 +178,7 @@ export const en = {
     ],
   },
   testimonials: {
-    eyebrow: "Word on the street",
+    eyebrow: "Icons in the wild",
     title: "Drivers who made the switch",
     description:
       "Real builds, real owners. 4.9 average rating across 300+ verified reviews.",
@@ -189,7 +209,7 @@ export const en = {
   },
   pricing: {
     eyebrow: "Pricing",
-    title: "Straightforward packages",
+    title: "Packages that fit your icon",
     description:
       "Fixed quotes, no surprises. Final price depends on vehicle size, finish and condition — confirmed before we start.",
     popular: "Most popular",
@@ -298,7 +318,7 @@ export const en = {
       { label: "Studio", value: "18 Torque Lane, Unit 4, Austin, TX 78744", href: null },
       { label: "Hours", value: "Mon–Sat · 8:00 – 18:00", href: null },
       { label: "Call", value: "(512) 555-0198", href: "tel:+15125550198" },
-      { label: "Email", value: "builds@apexwrap.studio", href: "mailto:builds@apexwrap.studio" },
+      { label: "Email", value: "hola@iconos.example", href: "mailto:hola@iconos.example" },
     ],
     submit: "Request My Quote",
     sending: "Sending…",
@@ -317,22 +337,22 @@ export const en = {
   },
   footer: {
     description:
-      "Premium car wrapping studio in Austin, TX. Certified installers, cast vinyl only, and a written warranty on every build.",
+      "Premium car wrapping in Austin, TX. Cast vinyl only, certified installers, and a written warranty on every build that makes your car an icon.",
     explore: "Explore",
     visit: "Visit",
     hours: "Mon–Sat · 8:00 – 18:00",
     rights: "All rights reserved.",
-    tagline: "Wraps protect paint · Remove cleanly · 5-year warranty",
+    tagline: "Make your car an icon · 5-year warranty",
   },
 };
 
 export const es: typeof en = {
   meta: {
-    title: "Apex Wrap Studio | Enblazeuras Premium de Autos & Vinilo",
+    title: "Iconos | Envolturas Premium de Autos & Vinilo",
     description:
-      "Estudio certificado de wrapping automotriz. Wraps completos, acabados color-shift, PPF y branding de flotas con vinilo 3M y Avery Dennison. Solicita tu cotización gratis hoy.",
+      "Cada auto lleva un icono dentro. Wraps completos, acabados color-shift, PPF y branding de flotas que hacen tu proyecto inconfundible — con garantía por escrito.",
     ogDescription:
-      "Transforma tu auto con instaladores certificados, vinilo premium y una garantía de 5 años.",
+      "Vinilo premium e instalación de precisión que convierten cada proyecto en una identidad — en el naranja firma de Iconos.",
   },
   nav: {
     skipToContent: "Saltar al contenido",
@@ -351,18 +371,38 @@ export const es: typeof en = {
   },
   hero: {
     imgAlt:
-      "Deportivo cupé envuelto en vinilo gris gunmetal mate con iluminación verde lima en un estudio oscuro",
+      "Deportivo cupé envuelto en vinilo gris gunmetal mate con iluminación naranja en un estudio oscuro",
     badge: "Instalador certificado 3M y Avery Dennison",
-    titleA: "Transforma tu auto.",
-    titleB: "Envuelve lo ordinario.",
+    titleA: "Convierte tu auto en un icono.",
+    titleB: "Un wrap de precisión a la vez.",
     subtitle:
-      "Enblazeuras premium, acabados color-shift y protección de pintura: diseñadas, impresas e instaladas bajo un mismo techo. La pintura de fábrica se mantiene perfecta.",
+      "Vinilo premium, color firma e instalación de precisión — todo bajo un mismo techo para hacer inconfundible un auto común. La pintura de fábrica se mantiene perfecta.",
     cta: "Cotización Gratis",
     viewWork: "Ver Nuestro Trabajo",
     stats: [
       { value: "1,200+", label: "Autos envueltos" },
       { value: "12 años", label: "De experiencia" },
       { value: "5 años", label: "Garantía por escrito" },
+    ],
+    carteles: [
+      {
+        tag: "Rapidez",
+        titleA: "Listo en días,",
+        titleB: "no en semanas.",
+        sub: "Bays optimizados y fecha de entrega fija desde el primer día.",
+      },
+      {
+        tag: "Calidad",
+        titleA: "Precisión en",
+        titleB: "cada panel.",
+        sub: "Instaladores certificados, bordes perfectos, cero levantamientos tras un año.",
+      },
+      {
+        tag: "Materiales",
+        titleA: "Solo vinilo cast.",
+        titleB: "Garantía de 5 años.",
+        sub: "Películas 3M y Avery Dennison que protegen la pintura por debajo.",
+      },
     ],
   },
   finishes: {
@@ -379,10 +419,10 @@ export const es: typeof en = {
     ],
   },
   services: {
-    eyebrow: "Lo que hacemos",
-    title: "Cada acabado. Cada panel. Un solo estudio.",
+    eyebrow: "Trabajos icónicos",
+    title: "Cada acabado que gira miradas.",
     description:
-      "Desde chrome delete sutil hasta liveries impresos completos: instalados por profesionales certificados en un entorno libre de polvo.",
+      "Desde chrome delete sutil hasta liveries completos — cada instalación es una declaración, respaldada por el naranja firma de Iconos y una garantía por escrito.",
     items: [
       {
         title: "Cambio de Color Completo",
@@ -481,7 +521,7 @@ export const es: typeof en = {
     ],
   },
   testimonials: {
-    eyebrow: "De boca en boca",
+    eyebrow: "Iconos en la calle",
     title: "Conductores que dieron el paso",
     description:
       "Trabajos reales, dueños reales. Calificación promedio 4.9 en más de 300 reseñas verificadas.",
@@ -512,7 +552,7 @@ export const es: typeof en = {
   },
   pricing: {
     eyebrow: "Precios",
-    title: "Paquetes transparentes",
+    title: "Paquetes a la medida de tu icono",
     description:
       "Cotizaciones fijas, sin sorpresas. El precio final depende del tamaño, acabado y estado del vehículo: se confirma antes de empezar.",
     popular: "El más popular",
@@ -621,7 +661,7 @@ export const es: typeof en = {
       { label: "Estudio", value: "18 Torque Lane, Unit 4, Austin, TX 78744", href: null },
       { label: "Horario", value: "Lun–Sáb · 8:00 – 18:00", href: null },
       { label: "Teléfono", value: "(512) 555-0198", href: "tel:+15125550198" },
-      { label: "Correo", value: "builds@apexwrap.studio", href: "mailto:builds@apexwrap.studio" },
+      { label: "Correo", value: "hola@iconos.example", href: "mailto:hola@iconos.example" },
     ],
     submit: "Solicitar mi Cotización",
     sending: "Enviando…",
@@ -640,12 +680,12 @@ export const es: typeof en = {
   },
   footer: {
     description:
-      "Estudio premium de wrapping en Austin, TX. Instaladores certificados, solo vinilo de alta calidad y garantía por escrito en cada trabajo.",
+      "Wrapping premium en Austin, TX. Solo vinilo de alta calidad, instaladores certificados y garantía por escrito en cada trabajo que convierte tu auto en un icono.",
     explore: "Explora",
     visit: "Visítanos",
     hours: "Lun–Sáb · 8:00 – 18:00",
     rights: "Todos los derechos reservados.",
-    tagline: "Los wraps protegen la pintura · Se retiran limpiamente · Garantía de 5 años",
+    tagline: "Convierte tu auto en un icono · Garantía de 5 años",
   },
 };
 
