@@ -4,20 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
 import type { Dict } from "@/lib/dictionaries";
 
-// Scroll progress windows for each cartel, but with a minimum wall-clock hold
-// so a fast scroll still shows every text for >= MIN_HOLD_MS (no overlap).
+// Scroll progress windows for each cartel. The active cartel is the window
+// that contains `progress`; past the last window the sequence is done.
 const WINDOWS: [number, number][] = [
   [0.1, 0.3],
   [0.32, 0.52],
   [0.54, 0.74],
 ];
-const MIN_HOLD_MS = 3000;
+// Stats/CTA fade in right after the last cartel, over a small scroll slice.
+const BOTTOM_START = 0.76;
+const BOTTOM_END = 0.9;
 
-const SIDES = [
-  { align: "text-left", anchor: "left-6 sm:left-10 lg:left-16" },
+const SIDES = [  { align: "text-left", anchor: "left-6 sm:left-10 lg:left-16" },
   { align: "text-right", anchor: "right-6 sm:right-10 lg:right-16" },
   { align: "text-left", anchor: "left-6 sm:left-10 lg:left-16" },
 ] as const;
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
 /**
  * Corner text blocks with scroll-driven fades, plus a sequence of selling
@@ -31,59 +34,45 @@ export default function HeroTextOverlays({
   progress: MotionValue<number>;
   hero: Dict["hero"];
 }) {
-  const headerOpacity = useTransform(progress, [0, 0.08], [1, 0]);
   const headerY = useTransform(progress, [0, 0.08], [0, -32]);
-  const subOpacity = useTransform(progress, [0, 0.06], [1, 0]);
   const subY = useTransform(progress, [0, 0.06], [0, -24]);
-  const bottomOpacity = useTransform(progress, [0.3, 0.5], [0, 1]);
-  const bottomY = useTransform(progress, [0.3, 0.55], [24, 0]);
   const [active, setActive] = useState(-1);
-  const stateRef = useRef({ progress: 0, current: -1, since: 0, last: 0, seenStart: false });
+  const activeRef = useRef(-1);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const subRef = useRef<HTMLParagraphElement>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  // Apply the scroll-driven fades imperatively. framer-motion 13 renders
+  // MotionValue styles through WAAPI animations that replay on fetch, which
+  // breaks opacity here (it re-fades back in); direct style writes don't.
+  const applyFade = (p: number) => {
+    const h = headerRef.current;
+    const s = subRef.current;
+    const b = bottomRef.current;
+    if (h) h.style.opacity = String(clamp01(1 - p / 0.08));
+    if (s) s.style.opacity = String(clamp01(1 - p / 0.06));
+    if (b) {
+      const k = clamp01((p - BOTTOM_START) / (BOTTOM_END - BOTTOM_START));
+      b.style.opacity = String(k);
+      b.style.transform = `translateY(${(1 - k) * 24}px)`;
+    }
+  };
 
   useMotionValueEvent(progress, "change", (v) => {
-    stateRef.current.progress = v;
+    applyFade(v);
+
+    // The active cartel is the window containing the current scroll progress;
+    // past the last window nothing shows (the stats/CTA block takes over).
+    const idx = WINDOWS.findIndex(([s, e]) => v >= s && v < e);
+    if (idx !== activeRef.current) {
+      activeRef.current = idx;
+      setActive(idx);
+    }
   });
 
-  // Scroll-gated clock for the carteles: a text only advances to the next one
-  // when the scroll has reached the next window AND the current one has been
-  // on screen for >= MIN_HOLD_MS. Guarantees 3s each, never two at once.
   useEffect(() => {
-    const st = stateRef.current;
-    let raf = 0;
-    const loop = (t: number) => {
-      const dt = st.last ? t - st.last : 0;
-      st.last = t;
-      const p = st.progress;
-
-      if (p < WINDOWS[0][0]) {
-        if (st.current !== -1) {
-          st.current = -1;
-          st.seenStart = false;
-          setActive(-1);
-        }
-      } else {
-        if (!st.seenStart) {
-          st.seenStart = true;
-          st.since = 0;
-          if (st.current === -1) {
-            st.current = 0;
-            setActive(0);
-          }
-        } else if (st.current < WINDOWS.length - 1) {
-          const [, nextEnd] = WINDOWS[st.current + 1];
-          st.since += dt;
-          if (p >= nextEnd && st.since >= MIN_HOLD_MS) {
-            st.current += 1;
-            st.since = 0;
-            setActive(st.current);
-          }
-        }
-      }
-      raf = requestAnimationFrame(loop);
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+    applyFade(progress.get());
+  }, [progress]);
 
   return (
     <div className="pointer-events-none absolute inset-0">
@@ -98,21 +87,22 @@ export default function HeroTextOverlays({
       />
 
       <motion.div
-        style={{ opacity: headerOpacity, y: headerY }}
-        className="absolute left-6 top-24 max-w-2xl sm:left-10 sm:top-28 lg:left-16"
+        ref={headerRef}
+        style={{ y: headerY }}
+        className="absolute inset-x-6 top-24 sm:inset-x-10 sm:top-28 lg:inset-x-16"
       >
-        <h1 className="font-display text-5xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        <h1 className="max-w-2xl font-display text-4xl font-extrabold leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-7xl">
           {hero.titleA}
           <span className="block text-blaze">{hero.titleB}</span>
         </h1>
+        <motion.p
+          ref={subRef}
+          style={{ y: subY }}
+          className="mt-6 max-w-xs text-sm leading-relaxed text-zinc-300 sm:text-base xl:absolute xl:right-0 xl:top-0 xl:mt-0 xl:max-w-sm xl:text-right"
+        >
+          {/* {hero.subtitle} */}
+        </motion.p>
       </motion.div>
-
-      <motion.p
-        style={{ opacity: subOpacity, y: subY }}
-        className="absolute right-6 top-28 max-w-xs text-sm leading-relaxed text-zinc-300 sm:right-10 sm:text-base lg:right-16"
-      >
-        {hero.subtitle}
-      </motion.p>
 
       {/* Selling carteles — one at a time, alternating left → right → left, each held >= 3s */}
       {hero.carteles.map((cartel, i) => (
@@ -120,32 +110,11 @@ export default function HeroTextOverlays({
       ))}
 
       <motion.div
-        style={{ opacity: bottomOpacity, y: bottomY }}
-        className="absolute bottom-10 left-6 sm:left-10 lg:left-16"
+        ref={bottomRef}
+        style={{ opacity: 0 }}
+        className="absolute inset-x-6 max-sm:bottom-20 sm:top-[65%] lg:top-[62%] flex justify-center"
       >
-        <p className="inline-flex items-center gap-2 rounded-full border border-blaze/40 bg-blaze/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-blaze">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-blaze" />
-          {hero.badge}
-        </p>
-        <dl className="mt-6 flex gap-10">
-          {hero.stats.map((stat) => (
-            <div key={stat.label}>
-              <dt className="order-last text-xs uppercase tracking-widest text-zinc-400">
-                {stat.label}
-              </dt>
-              <dd className="font-display text-2xl font-bold text-white sm:text-3xl">
-                {stat.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </motion.div>
-
-      <motion.div
-        style={{ opacity: bottomOpacity, y: bottomY }}
-        className="absolute bottom-10 right-6 sm:right-10 lg:right-16"
-      >
-        <div className="pointer-events-auto flex flex-wrap justify-end gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-4">
           <a href="#quote" className="btn-primary">
             {hero.cta}
             <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -186,16 +155,16 @@ function HeroCartel({
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x }}
           transition={{ duration: 0.4, ease: "easeOut" }}
-          className={`absolute top-[58%] max-w-md ${side.anchor}`}
+          className={`absolute top-[58%] max-w-md max-sm:top-[58%] max-sm:max-w-xs sm:top-[50%] lg:top-[46%] rounded-2xl bg-zinc-950/35 p-4 backdrop-blur-sm sm:p-5 ${side.anchor}`}
         >
           <p className={`eyebrow mb-2 ${side.align}`}>{tag}</p>
           <p
-            className={`font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-4xl lg:text-5xl ${side.align}`}
+            className={`font-display text-3xl font-extrabold leading-[1.05] tracking-tight text-white max-sm:text-2xl sm:text-4xl lg:text-5xl ${side.align}`}
           >
             {titleA}
             <span className="block text-blaze">{titleB}</span>
           </p>
-          <p className={`mx-auto mt-2 max-w-sm text-sm leading-relaxed text-zinc-400 sm:text-base ${side.align}`}>
+          <p className={`mx-auto mt-2 max-w-sm text-sm leading-relaxed text-white sm:text-base ${side.align}`}>
             {sub}
           </p>
         </motion.div>

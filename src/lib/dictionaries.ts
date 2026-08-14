@@ -30,7 +30,7 @@ export const en = {
     imgAlt:
       "Matte gunmetal grey vinyl-wrapped sports coupe with orange rim lighting in a dark studio",
     badge: "Certified 3M & Avery Dennison Installer",
-    titleA: "Make your car an icon.",
+    titleA: "Make your car an Icon.",
     titleB: "One precision wrap at a time.",
     subtitle:
       "Premium vinyl, signature color and precision installs — engineered under one roof to make everyday builds unmistakable. Factory paint stays perfect underneath.",

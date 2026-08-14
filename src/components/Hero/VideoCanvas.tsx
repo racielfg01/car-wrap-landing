@@ -38,21 +38,31 @@ export default function VideoCanvas({
   const easedRef = useRef(0);
   const seekingRef = useRef(false);
   const reduced = useReducedMotion();
-  const [isMobile, setIsMobile] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(max-width: 768px), (pointer: coarse)").matches,
-  );
+  // ponytail: start false (matches SSR, so hydration never fights the desktop
+  // src) and correct on mount — matchMedia in the initializer was lost forever
+  // because this component never re-renders.
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px), (pointer: coarse)");
     const onChange = () => setIsMobile(mq.matches);
+    setIsMobile(mq.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
   const activeSrc = isMobile && mobileSrc ? mobileSrc : src;
   const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
+
+  // ponytail: apply the real src imperatively once isMobile resolves, since
+  // post-render attribute patches on <video> can be flaky with preload.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || video.getAttribute("src") === activeSrc) return;
+    video.src = activeSrc;
+    if (activePoster) video.poster = activePoster;
+    video.load();
+  }, [activeSrc, activePoster]);
 
   // Resolve the gate once the browser finishes the in-flight seek.
   useEffect(() => {
@@ -103,6 +113,8 @@ export default function VideoCanvas({
         muted
         playsInline
         preload="metadata"
+        disablePictureInPicture
+        disableRemotePlayback
         aria-hidden="true"
         className="h-full w-full object-cover"
       />
