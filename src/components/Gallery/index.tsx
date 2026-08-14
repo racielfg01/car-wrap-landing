@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import SectionHeading from "../SectionHeading";
 import { dictionaries, type Locale } from "@/lib/dictionaries";
 
@@ -14,7 +15,7 @@ export default function Gallery({ locale }: { locale: Locale }) {
           <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
         </div>
 
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:snap-none sm:overflow-x-visible sm:pb-0 lg:grid-cols-4">
           {t.items.map((entry, i) => (
             <motion.li
               key={entry.title}
@@ -22,13 +23,16 @@ export default function Gallery({ locale }: { locale: Locale }) {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.6, ease: "easeOut", delay: i * 0.1 }}
-              className="group relative overflow-hidden rounded-xl border border-zinc-800 lg:aspect-[3/4]"
+              className="group relative aspect-[4/3] w-[80%] shrink-0 snap-center overflow-hidden rounded-xl border border-zinc-800 lg:aspect-[3/4] sm:w-auto md:min-w-0"
             >
-              <img
+              <Image
                 src={entry.src}
                 alt={entry.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                quality={80}
                 loading="lazy"
-                className="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105 lg:aspect-auto lg:h-full"
+                className="object-cover transition duration-700 group-hover:scale-105"
               />
               <div
                 aria-hidden="true"
