@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import LangSwitcher from "./LangSwitcher";
 import { dictionaries, type Locale } from "@/lib/dictionaries";
@@ -26,8 +27,11 @@ export default function Navbar({ locale }: { locale: Locale }) {
       }`}
     >
       <nav aria-label="Main navigation" className="container-x flex h-20 items-center justify-between">
-        <a href="#home" className="font-display text-xl font-bold tracking-tight text-white">
-          ICONO<span className="text-blaze">S</span>
+        <a href="#home" className="flex items-center gap-2.5">
+          <Image src="/logo-transaprente.svg" alt="" aria-hidden="true" width={48} height={48} className="h-8 w-8 lg:h-9 lg:w-9" />
+          {/* <Image src="/brand-name.svg" alt="" aria-hidden="true" width={150} height={44} className="h-8 w-auto lg:h-10" /> */}
+                  <a href="#home" className="font-display text-xl font-bold tracking-tight text-white">
+          ICONO<span className="text-blaze">S</span></a>
           <span className="sr-only">{t.nav.backToTop}</span>
         </a>
 
