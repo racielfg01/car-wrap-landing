@@ -4,6 +4,7 @@ import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import LoadingScreen from "@/components/LoadingScreen";
 import { getLocale } from "@/lib/i18n";
 import { dictionaries } from "@/lib/dictionaries";
 
@@ -50,6 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Navbar locale={locale} />
           {children}
           <Footer locale={locale} />
+          <LoadingScreen />
         </MotionProvider>
       </body>
     </html>
