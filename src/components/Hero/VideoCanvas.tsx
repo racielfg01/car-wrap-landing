@@ -38,15 +38,15 @@ export default function VideoCanvas({
   const easedRef = useRef(0);
   const seekingRef = useRef(false);
   const reduced = useReducedMotion();
-  // ponytail: start false (matches SSR, so hydration never fights the desktop
-  // src) and correct on mount — matchMedia in the initializer was lost forever
-  // because this component never re-renders.
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 768px), (pointer: coarse)").matches,
+  );
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px), (pointer: coarse)");
     const onChange = () => setIsMobile(mq.matches);
-    setIsMobile(mq.matches);
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
