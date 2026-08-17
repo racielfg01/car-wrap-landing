@@ -44,3 +44,7 @@ next-env.d.ts
 /graphify-out/
 
 
+
+# playwright mcp + artifacts
+.playwright-mcp/
+/mobile-hero-final.png

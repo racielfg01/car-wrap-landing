@@ -36,6 +36,7 @@ export const en = {
       "Premium vinyl, signature color and precision installs — engineered under one roof to make everyday builds unmistakable. Factory paint stays perfect underneath.",
     cta: "Get a Free Quote",
     viewWork: "View Our Work",
+    swipeRight: "Swipe to explore",
     stats: [
       { value: "1,200+", label: "Vehicles wrapped" },
       { value: "12 yrs", label: "Install experience" },
@@ -379,6 +380,7 @@ export const es: typeof en = {
       "Vinilo premium, color firma e instalación de precisión — todo bajo un mismo techo para hacer inconfundible un auto común. La pintura de fábrica se mantiene perfecta.",
     cta: "Cotización Gratis",
     viewWork: "Ver Nuestro Trabajo",
+    swipeRight: "Desliza para explorar",
     stats: [
       { value: "1,200+", label: "Autos envueltos" },
       { value: "12 años", label: "De experiencia" },
