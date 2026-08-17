@@ -108,8 +108,6 @@ export default function VideoCanvas({
     <div className="absolute inset-0">
       <video
         ref={videoRef}
-        src={activeSrc}
-        poster={activePoster}
         muted
         playsInline
         preload="metadata"
