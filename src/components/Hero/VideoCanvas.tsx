@@ -1,4 +1,5 @@
 "use client";
+"use no memo";
 
 import { useEffect, useRef, useState } from "react";
 import {
@@ -7,16 +8,20 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "framer-motion";
+import { HERO_STEPS, stepForProgress } from "./hero-steps";
+
+// How fast the clip chases the active step's key frame, per animation frame.
+// 0.17 @60fps → the 5 key frames blend over ~0.4s: visible but fluid.
+const EASE = 0.17;
 
 /**
- * Scroll-responsible Bugatti clip.
+ * Scroll-responsible Bugatti clip, aligned to the 5 hero steps.
  *
- * Why it's fluid: seeking an MP4 is async and keyframe-granular. Setting
- * `currentTime` every animation frame piles up seeks that never finish
- * before the next one — causing jumps and the clip appearing to run ahead of
- * the scroll. This version allows ONE seek at a time (gated on the `seeked`
- * event) and eases toward the scroll target, so the clip always trails the
- * scroll smoothly and never overshoots it.
+ * Seeking an MP4 is async and keyframe-granular: setting `currentTime` every
+ * animation frame piles up seeks that never finish — causing jumps. This
+ * version allows ONE seek at a time (gated on the `seeked` event) and glides
+ * the clip toward the active step's key frame with a short eased chase, so
+ * the transitions between steps are fluid instead of hard cuts.
  *
  * `prefers-reduced-motion` parks the clip on the first frame.
  */
@@ -54,8 +59,10 @@ export default function VideoCanvas({
   const activeSrc = isMobile && mobileSrc ? mobileSrc : src;
   const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
 
-  // ponytail: apply the real src imperatively once isMobile resolves, since
-  // post-render attribute patches on <video> can be flaky with preload.
+  // The SSR markup ships the desktop src+poster so the hero is never an empty
+  // box before hydration. Once isMobile resolves, swap to the mobile clip
+  // (and its poster) imperatively — post-render attribute patches on <video>
+  // with preload can be flaky, so we call load() explicitly.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || video.getAttribute("src") === activeSrc) return;
@@ -76,7 +83,9 @@ export default function VideoCanvas({
   }, []);
 
   useMotionValueEvent(progress, "change", (v) => {
-    targetRef.current = v;
+    // The clip targets the active step's key frame. Between steps it glides to
+    // it via the eased chase below (fluid), instead of cutting to it instantly.
+    targetRef.current = HERO_STEPS[stepForProgress(v)].key;
   });
 
   useAnimationFrame(() => {
@@ -92,8 +101,9 @@ export default function VideoCanvas({
     // Never queue two seeks — the browser only seeks one at a time.
     if (seekingRef.current) return;
 
-    // Ease toward the scroll target; the clip always trails, never leads.
-    easedRef.current += (targetRef.current - easedRef.current) * 0.1;
+    // Ease toward the active step's key frame: a short glide (~0.4s) between
+    // the 5 key frames keeps the transition visible but smooth, then holds.
+    easedRef.current += (targetRef.current - easedRef.current) * EASE;
     const next = easedRef.current * video.duration;
 
     const diff = next - video.currentTime;
@@ -108,6 +118,8 @@ export default function VideoCanvas({
     <div className="absolute inset-0">
       <video
         ref={videoRef}
+        src={src}
+        poster={poster}
         muted
         playsInline
         preload="metadata"
