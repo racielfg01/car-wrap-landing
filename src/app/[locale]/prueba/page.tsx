@@ -5,6 +5,10 @@ export const metadata: Metadata = {
   title: "Prueba",
 };
 
-export default async function Prueba() {
-  return <Landing />;
+export default async function Prueba({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return <Landing params={params} />;
 }
