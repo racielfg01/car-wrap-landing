@@ -48,7 +48,9 @@ export default function Pricing({ locale }: { locale: Locale }) {
               )}
               <h3 className="font-display text-lg font-bold text-white">{plan.name}</h3>
               <p className="mt-1 text-sm text-zinc-400">{plan.tagline}</p>
-              <p className="mt-5 font-display text-4xl font-bold text-blaze">{plan.price}</p>
+              <p className="mt-5 text-sm font-semibold uppercase tracking-widest text-blaze">
+                {t.customQuote}
+              </p>
 
               <ul className="mt-7 flex-1 space-y-3">
                 {plan.features.map((feature) => (

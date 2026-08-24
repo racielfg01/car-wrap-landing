@@ -483,11 +483,11 @@ export const en = {
     description:
       "Fixed quotes, no surprises. Final price depends on vehicle size, finish and condition — confirmed before we start.",
     popular: "Most popular",
+    customQuote: "Custom quote — no commitment",
     cta: "Start this build",
     plans: [
       {
         name: "Accent",
-        price: "from $899",
         tagline: "Targeted impact",
         features: [
           "Hood, roof or mirror wrap",
@@ -500,7 +500,6 @@ export const en = {
       },
       {
         name: "Signature",
-        price: "from $2,999",
         tagline: "Full color change",
         features: [
           "Complete exterior wrap",
@@ -513,7 +512,6 @@ export const en = {
       },
       {
         name: "Show Stopper",
-        price: "from $5,499",
         tagline: "Custom everything",
         features: [
           "Bespoke printed livery design",
@@ -1098,11 +1096,11 @@ export const es: typeof en = {
     description:
       "Cotizaciones fijas, sin sorpresas. El precio final depende del tamaño, acabado y estado del vehículo: se confirma antes de empezar.",
     popular: "El más popular",
+    customQuote: "Cotización a medida · sin compromiso",
     cta: "Empezar este proyecto",
     plans: [
       {
         name: "Acento",
-        price: "desde $899",
         tagline: "Impacto puntual",
         features: [
           "Wrap de cofre, techo o espejos",
@@ -1115,7 +1113,6 @@ export const es: typeof en = {
       },
       {
         name: "Signature",
-        price: "desde $2,999",
         tagline: "Cambio de color completo",
         features: [
           "Wrap exterior completo",
@@ -1128,7 +1125,6 @@ export const es: typeof en = {
       },
       {
         name: "Show Stopper",
-        price: "desde $5,499",
         tagline: "Todo personalizado",
         features: [
           "Diseño de livery impreso a medida",
