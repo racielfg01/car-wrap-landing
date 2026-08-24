@@ -119,14 +119,16 @@ export default function QuoteForm({ locale }: { locale: Locale }) {
           </dl>
               {/* Mapa — ubicación del estudio con botón de direcciones */}
       <div className="mt-16">
-        <div className="overflow-hidden rounded-2xl border border-zinc-800">
+        <div className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900">
+          {/* Placeholder mientras el embed de Google carga */}
+          <div aria-hidden="true" className="absolute inset-0 animate-pulse bg-zinc-800/60" />
           <iframe
-            src="https://www.google.com/maps?q=20.034612,-75.816598&z=15&output=embed"
+            src={`https://www.google.com/maps?q=20.034612,-75.816598&z=15&hl=${locale}&output=embed`}
             title={dictionaries[locale].footer.mapTitle}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen
-            className="h-64 w-full border-0 [filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(0.9)] sm:h-80"
+            className="relative h-64 w-full border-0 sm:h-80"
           />
         </div>
         <div className="mt-5 text-center">
