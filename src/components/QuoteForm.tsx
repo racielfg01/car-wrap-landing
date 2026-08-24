@@ -117,6 +117,41 @@ export default function QuoteForm({ locale }: { locale: Locale }) {
               </div>
             ))}
           </dl>
+              {/* Mapa — ubicación del estudio con botón de direcciones */}
+      <div className="mt-16">
+        <div className="overflow-hidden rounded-2xl border border-zinc-800">
+          <iframe
+            src="https://www.google.com/maps?q=20.034612,-75.816598&z=15&output=embed"
+            title={dictionaries[locale].footer.mapTitle}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="h-64 w-full border-0 [filter:invert(0.92)_hue-rotate(180deg)_grayscale(0.25)_contrast(0.9)] sm:h-80"
+          />
+        </div>
+        <div className="mt-5 text-center">
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=20.034612,-75.816598"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-ghost"
+          >
+            {dictionaries[locale].footer.directions}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-4 w-4"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
         </motion.div>
 
         <motion.form
@@ -267,6 +302,8 @@ export default function QuoteForm({ locale }: { locale: Locale }) {
           </div>
         </motion.form>
       </div>
+
+  
     </section>
   );
 }
