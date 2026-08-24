@@ -8,20 +8,21 @@ import {
   useReducedMotion,
   type MotionValue,
 } from "framer-motion";
-import { HERO_STEPS, stepForProgress } from "./hero-steps";
 
-// How fast the clip chases the active step's key frame, per animation frame.
-// 0.17 @60fps → the 5 key frames blend over ~0.4s: visible but fluid.
+// How fast the clip chases the scroll position, per animation frame.
+// 0.17 @60fps → ~0.4s settle: smooth, and it always trails the scroll
+// (never ahead) because the eased approach is monotonic.
 const EASE = 0.17;
 
 /**
- * Scroll-responsible Bugatti clip, aligned to the 5 hero steps.
+ * Scroll-responsible Bugatti clip.
  *
  * Seeking an MP4 is async and keyframe-granular: setting `currentTime` every
  * animation frame piles up seeks that never finish — causing jumps. This
- * version allows ONE seek at a time (gated on the `seeked` event) and glides
- * the clip toward the active step's key frame with a short eased chase, so
- * the transitions between steps are fluid instead of hard cuts.
+ * version allows ONE seek at a time (gated on the `seeked` event) and maps
+ * the clip CONTINUOUSLY to the scroll progress with a short eased chase:
+ * the video always corresponds to where the user has scrolled and never
+ * runs ahead of them.
  *
  * `prefers-reduced-motion` parks the clip on the first frame.
  */
@@ -42,6 +43,7 @@ export default function VideoCanvas({
   const targetRef = useRef(0);
   const easedRef = useRef(0);
   const seekingRef = useRef(false);
+  const initRef = useRef(false);
   const reduced = useReducedMotion();
   const [isMobile, setIsMobile] = useState(
     () =>
@@ -83,9 +85,14 @@ export default function VideoCanvas({
   }, []);
 
   useMotionValueEvent(progress, "change", (v) => {
-    // The clip targets the active step's key frame. Between steps it glides to
-    // it via the eased chase below (fluid), instead of cutting to it instantly.
-    targetRef.current = HERO_STEPS[stepForProgress(v)].key;
+    // Continuous mapping: the clip always corresponds to the scroll position,
+    // so it never runs ahead of the user. On mount with a restored scroll
+    // position, start right there instead of sweeping the whole clip.
+    if (!initRef.current) {
+      initRef.current = true;
+      easedRef.current = v;
+    }
+    targetRef.current = v;
   });
 
   useAnimationFrame(() => {
