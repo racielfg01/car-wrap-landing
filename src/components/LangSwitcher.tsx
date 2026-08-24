@@ -1,15 +1,25 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LOCALES, type Locale } from "@/lib/dictionaries";
 
 export default function LangSwitcher({ locale }: { locale: Locale }) {
   const router = useRouter();
+  const pathname = usePathname();
 
   const setLocale = (next: Locale) => {
     // eslint-disable-next-line react-hooks/immutability -- event-handler write to document.cookie, not a render-phase mutation
     document.cookie = `lang=${next};path=/;max-age=31536000;SameSite=Lax`;
-    router.refresh();
+    // En rutas con prefijo de idioma (/es/..., /en/...) navegamos al mismo
+    // path con el locale cambiado — un refresh no sirve porque la ruta
+    // estática ya trae el idioma en la URL. En / el refresh basta: el proxy
+    // reescribe según la cookie.
+    const swapped = pathname.replace(/^\/(en|es)(?=\/|$)/, `/${next}`);
+    if (swapped !== pathname) {
+      router.replace(swapped);
+    } else {
+      router.refresh();
+    }
   };
 
   return (
