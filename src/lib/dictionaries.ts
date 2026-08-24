@@ -83,36 +83,211 @@ export const en = {
     title: "Every finish that turns heads.",
     description:
       "From subtle chrome deletes to full liveries — every install is a statement, backed by our signature orange and a written warranty.",
+    readMore: "Read more",
+    seeMore: "See all services",
+    backHome: "Back to home",
+    backToServices: "All iconic builds",
+    cta: {
+      title: "Ready to make yours?",
+      description:
+        "Fixed quote and timeline within 24 hours. Tell us about your vehicle, the finish and your budget — we take it from there.",
+      button: "Get a Free Quote",
+    },
     items: [
       {
+        slug: "color-change",
         title: "Full Color Change",
         desc: "Complete exterior transformation in any finish — matte, satin, gloss, chrome or color-shift. Paint stays protected underneath.",
-        icon: "car",
+        image: IMG.matteNavy,
+        imageAlt: "Luxury SUV wrapped in matte deep navy blue vinyl with black wheels",
       },
       {
+        slug: "partial-wraps",
         title: "Partial Wraps & Accents",
         desc: "Hoods, roofs, mirrors, spoilers and stripes. Maximum visual impact with a targeted budget.",
-        icon: "layers",
+        image: IMG.satinEmerald,
+        imageAlt: "Classic 911-style sports car wrapped in satin emerald green vinyl",
       },
       {
+        slug: "ppf",
         title: "Paint Protection Film",
         desc: "Self-healing PPF shields against rock chips, scratches and UV. Invisible armor for high-impact zones or the full body.",
-        icon: "shield",
+        image: IMG.install,
+        imageAlt: "Installer in black gloves smoothing vinyl wrap onto a car panel with a squeegee",
       },
       {
+        slug: "chrome-delete",
         title: "Chrome Delete",
         desc: "De-chrome trims, grilles and window surrounds in satin or gloss black for a clean, aggressive stance.",
-        icon: "x",
+        image: IMG.chromeShift,
+        imageAlt: "Supercar wrapped in color-shift satin chrome vinyl under studio spotlights",
       },
       {
+        slug: "fleet-branding",
         title: "Fleet & Commercial Branding",
         desc: "Rolling billboards that work 24/7. Design, print and install for single vans or full fleets.",
-        icon: "truck",
+        image: IMG.hero,
+        imageAlt: "Matte gunmetal grey vinyl-wrapped sports coupe with orange rim lighting in a dark studio",
       },
       {
+        slug: "custom-livery",
         title: "Custom Livery Design",
         desc: "One-off show-car graphics engineered in-house and printed on premium cast vinyl.",
-        icon: "pen",
+        image: IMG.raceLivery,
+        imageAlt: "Track car with custom white, black and lime green geometric race livery wrap",
+      },
+    ],
+    details: [
+      {
+        slug: "color-change",
+        tagline: "Any colour you can imagine — 2,000+ options.",
+        intro:
+          "A full colour change is the fastest way to a factory-fresh look in the exact colour you want, with the paint underneath protected the whole time.",
+        paragraphs: [
+          "Choose from more than 2,000 colours across supergloss, gloss, satin, matte, metallic, brushed and textured finishes. If you can picture it, there is a film for it.",
+          "A full wrap is completed within a week — and when you are ready for a change, the film removes cleanly in 6–8 hours without leaving any residue on the OEM paint. Perfect for new or leased vehicles.",
+        ],
+        features: [
+          "2,000+ colours across 7 finish families",
+          "Full exterior wrap in 4–6 days",
+          "Door jambs and edges tucked for a factory look",
+          "Protects factory paint from UV and wear",
+          "Removable without residue",
+        ],
+        specs: [
+          { label: "Turnaround", value: "4–6 days" },
+          { label: "Warranty", value: "5-year written" },
+          { label: "Finishes", value: "Matte · Satin · Gloss · Metallic · Color-shift" },
+        ],
+        images: [
+          { src: IMG.chromeShift, alt: "Supercar wrapped in color-shift satin chrome vinyl under studio spotlights" },
+          { src: IMG.satinEmerald, alt: "Classic 911-style sports car wrapped in satin emerald green vinyl" },
+        ],
+      },
+      {
+        slug: "partial-wraps",
+        tagline: "Big visual impact, targeted budget.",
+        intro:
+          "Roofs, bonnets, mirrors, spoilers or a two-tone split — a partial wrap changes the character of your car in hours, not days.",
+        paragraphs: [
+          "Partial work protects the most exposed panels from UV damage and wear while giving your build a unique accent.",
+          "Single panels can be completed in as little as 1–2 hours, with the full 2,000+ colour range available — including custom prints.",
+        ],
+        features: [
+          "Roofs, bonnets, mirrors, spoilers and stripes",
+          "Single panels in 1–2 hours",
+          "Two-tone half-and-half finishes",
+          "Full colour range plus custom prints",
+        ],
+        specs: [
+          { label: "Turnaround", value: "1–2 days" },
+          { label: "Warranty", value: "3-year written" },
+          { label: "Areas", value: "Roof · Hood · Mirrors · Stripes" },
+        ],
+        images: [
+          { src: IMG.matteNavy, alt: "Luxury SUV wrapped in matte deep navy blue vinyl with black wheels" },
+          { src: IMG.chromeShift, alt: "Supercar wrapped in color-shift satin chrome vinyl under studio spotlights" },
+        ],
+      },
+      {
+        slug: "ppf",
+        tagline: "Invisible armor that heals itself.",
+        intro:
+          "Self-healing paint protection film shields your paint from rock chips, scratches and UV — invisible to the eye, impossible to ignore at resale time.",
+        paragraphs: [
+          "The film's top layer dissipates light scratches with heat, keeping panels flawless year after year.",
+          "Available for high-impact zones — front end, door edges, rocker panels — or as a full-body suit for maximum coverage.",
+        ],
+        features: [
+          "Self-healing top coat",
+          "Guards against rock chips and scratches",
+          "Gloss or satin finish",
+          "High-impact zones or full body",
+        ],
+        specs: [
+          { label: "Turnaround", value: "1–3 days" },
+          { label: "Warranty", value: "5-year written" },
+          { label: "Coverage", value: "Front-end · Track pack · Full body" },
+        ],
+        images: [
+          { src: IMG.install, alt: "Installer in black gloves smoothing vinyl wrap onto a car panel with a squeegee" },
+          { src: IMG.matteNavy, alt: "Luxury SUV wrapped in matte deep navy blue vinyl with black wheels" },
+        ],
+      },
+      {
+        slug: "chrome-delete",
+        tagline: "The black-pack look, factory finish.",
+        intro:
+          "Chrome isn't for everyone. We remove it from trims, grilles and window surrounds in satin or gloss black for a clean, aggressive stance.",
+        paragraphs: [
+          "Our dechrome process has been perfected over hundreds of installs: every piece removed, wrapped or replaced with precision for a factory-like finish.",
+          "The black-optics look without the manufacturer price tag — completed within a single day.",
+        ],
+        features: [
+          "Trims, grilles and window surrounds",
+          "Satin or gloss black",
+          "Completed within one day",
+          "Factory-like, precise edges",
+        ],
+        specs: [
+          { label: "Turnaround", value: "1 day" },
+          { label: "Warranty", value: "3-year written" },
+          { label: "Finish", value: "Satin black · Gloss black" },
+        ],
+        images: [
+          { src: IMG.raceLivery, alt: "Track car with custom white, black and lime green geometric race livery wrap" },
+          { src: IMG.hero, alt: "Matte gunmetal grey vinyl-wrapped sports coupe with orange rim lighting in a dark studio" },
+        ],
+      },
+      {
+        slug: "fleet-branding",
+        tagline: "Rolling billboards that work 24/7.",
+        intro:
+          "Turn a single van or a full fleet into mobile advertising with design, print and install under one roof.",
+        paragraphs: [
+          "We handle everything in-house: artwork, printing on premium cast vinyl and installation scheduled around your operation.",
+          "Durable films keep your brand looking sharp through years of daily service — and wrap removal is clean when the vehicles rotate.",
+        ],
+        features: [
+          "Design, print and install",
+          "Single vans to full fleets",
+          "Premium cast vinyl for daily service",
+          "Scheduled around your downtime",
+        ],
+        specs: [
+          { label: "Turnaround", value: "Per project" },
+          { label: "Warranty", value: "3–5 year written" },
+          { label: "Includes", value: "Design · Print · Install" },
+        ],
+        images: [
+          { src: IMG.hero, alt: "Matte gunmetal grey vinyl-wrapped sports coupe with orange rim lighting in a dark studio" },
+          { src: IMG.install, alt: "Installer in black gloves smoothing vinyl wrap onto a car panel with a squeegee" },
+        ],
+      },
+      {
+        slug: "custom-livery",
+        tagline: "One-off graphics, show-car quality.",
+        intro:
+          "When one colour isn't enough, our in-house design team creates bespoke liveries and printed wraps for your wildest projects.",
+        paragraphs: [
+          "We design, print and install any graphic at any size — from racing liveries to fully themed show-car wraps.",
+          "We print only on premium 3M films with laminates rated for more than 10 years of outdoor durability.",
+        ],
+        features: [
+          "In-house design team",
+          "Printed on premium 3M films",
+          "10+ years outdoor durability",
+          "Racing liveries, themes and full prints",
+        ],
+        specs: [
+          { label: "Turnaround", value: "1–2 weeks" },
+          { label: "Warranty", value: "5-year written" },
+          { label: "Includes", value: "Design · Print · Install" },
+        ],
+        images: [
+          { src: IMG.raceLivery, alt: "Track car with custom white, black and lime green geometric race livery wrap" },
+          { src: IMG.satinEmerald, alt: "Classic 911-style sports car wrapped in satin emerald green vinyl" },
+        ],
       },
     ],
   },
@@ -122,30 +297,122 @@ export const en = {
     description:
       "A selection of recent installs straight out of our bays. Every edge tucked, every seam hidden.",
     badge: "Wrapped",
+    viewProject: "View project",
+    seeAll: "See all builds",
+    backToGallery: "All recent builds",
+    backToHome: "Back to home",
+    cta: {
+      title: "Want yours next?",
+      description:
+        "Fixed quote and timeline within 24 hours. Bring us the car — we bring the wrap.",
+      button: "Get a Free Quote",
+    },
     items: [
       {
+        slug: "chameleon-chrome",
         src: IMG.chromeShift,
         alt: "Supercar wrapped in purple-to-blue color-shift satin chrome vinyl under studio spotlights",
         title: "Chameleon Chrome",
         detail: "Lamborghini Aventador · Color-Shift Satin",
       },
       {
+        slug: "abyss-blue",
         src: IMG.matteNavy,
         alt: "Luxury SUV wrapped in matte deep navy blue vinyl with black wheels",
         title: "Abyss Blue",
         detail: "BMW X7 · Matte Metallic",
       },
       {
+        slug: "british-emerald",
         src: IMG.satinEmerald,
         alt: "Classic 911-style sports car wrapped in satin emerald green vinyl",
         title: "British Emerald",
         detail: "Porsche 911 · Satin",
       },
       {
+        slug: "voltage-livery",
         src: IMG.raceLivery,
         alt: "Track car with custom white, black and lime green geometric race livery wrap",
         title: "Voltage Livery",
         detail: "GT4 Track Build · Custom Print",
+      },
+    ],
+    details: [
+      {
+        slug: "chameleon-chrome",
+        tagline: "One car, two colours — it depends on the light.",
+        intro:
+          "A full external wrap in purple-to-blue color-shift satin that changes personality with every angle and every light source.",
+        paragraphs: [
+          "The color-shift film was applied panel by panel, with every edge tucked and every seam aligned so the flip reads seamlessly across the body.",
+          "A protective top coat was added on top of the wrap to make cleaning easier and extend the life of the finish.",
+        ],
+        specs: [
+          { label: "Vehicle", value: "Lamborghini Aventador" },
+          { label: "Finish", value: "Color-shift satin" },
+          { label: "Turnaround", value: "1 week" },
+        ],
+        images: [
+          { src: IMG.matteNavy, alt: "Luxury SUV wrapped in matte deep navy blue vinyl with black wheels" },
+          { src: IMG.satinEmerald, alt: "Classic 911-style sports car wrapped in satin emerald green vinyl" },
+        ],
+      },
+      {
+        slug: "abyss-blue",
+        tagline: "Deep navy matte with a stealth stance.",
+        intro:
+          "A complete colour change to matte deep navy metallic, finished with black wheels for a full stealth look.",
+        paragraphs: [
+          "Matte films demand a spotless installation: any imperfection underneath shows through, so prep and cleaning take as long as the wrap itself.",
+          "The contrast between the deep navy body and the black wheels gives this X7 a presence that gloss simply can't match.",
+        ],
+        specs: [
+          { label: "Vehicle", value: "BMW X7" },
+          { label: "Finish", value: "Matte metallic" },
+          { label: "Turnaround", value: "5–6 days" },
+        ],
+        images: [
+          { src: IMG.chromeShift, alt: "Supercar wrapped in purple-to-blue color-shift satin chrome vinyl under studio spotlights" },
+          { src: IMG.satinEmerald, alt: "Classic 911-style sports car wrapped in satin emerald green vinyl" },
+        ],
+      },
+      {
+        slug: "british-emerald",
+        tagline: "Classic body, modern emerald.",
+        intro:
+          "A timeless 911-style silhouette reimagined in satin emerald green — a heritage shape with a thoroughly contemporary finish.",
+        paragraphs: [
+          "Satin is the hardest finish to fake and the easiest to love: it diffuses light across the body and highlights every original body line.",
+          "Mirrors and accents were wrapped in matching tones for a seamless, factory-commissioned look.",
+        ],
+        specs: [
+          { label: "Vehicle", value: "Porsche 911" },
+          { label: "Finish", value: "Satin" },
+          { label: "Turnaround", value: "4–5 days" },
+        ],
+        images: [
+          { src: IMG.matteNavy, alt: "Luxury SUV wrapped in matte deep navy blue vinyl with black wheels" },
+          { src: IMG.chromeShift, alt: "Supercar wrapped in purple-to-blue color-shift satin chrome vinyl under studio spotlights" },
+        ],
+      },
+      {
+        slug: "voltage-livery",
+        tagline: "A livery built to be seen at speed.",
+        intro:
+          "A custom-designed geometric livery — white, black and lime green — printed and installed for this GT4 track build.",
+        paragraphs: [
+          "The design was drawn in-house, printed on premium cast vinyl and finished with a matte laminate that shrugs off track debris and fuel spills.",
+          "Every panel was scanned and cut so the graphics line up perfectly across seams, doors and the massive rear wing.",
+        ],
+        specs: [
+          { label: "Vehicle", value: "GT4 Track Build" },
+          { label: "Finish", value: "Custom print · Matte laminate" },
+          { label: "Turnaround", value: "2 weeks" },
+        ],
+        images: [
+          { src: IMG.hero, alt: "Matte gunmetal grey vinyl-wrapped sports coupe with orange rim lighting in a dark studio" },
+          { src: IMG.chromeShift, alt: "Supercar wrapped in purple-to-blue color-shift satin chrome vinyl under studio spotlights" },
+        ],
       },
     ],
   },
@@ -344,6 +611,8 @@ export const en = {
     explore: "Explore",
     visit: "Visit",
     hours: "Mon–Sat · 8:00 – 18:00",
+    mapTitle: "Iconos studio location on Google Maps",
+    directions: "Get directions",
     rights: "All rights reserved.",
     tagline: "Make your car an icon · 5-year warranty",
   },
@@ -429,36 +698,211 @@ export const es: typeof en = {
     title: "Cada acabado que gira miradas.",
     description:
       "Desde chrome delete sutil hasta liveries completos — cada instalación es una declaración, respaldada por el naranja firma de Iconos y una garantía por escrito.",
+    readMore: "Leer más",
+    seeMore: "Ver todos los servicios",
+    backHome: "Volver al inicio",
+    backToServices: "Todos los trabajos",
+    cta: {
+      title: "¿Listo para hacer el tuyo?",
+      description:
+        "Cotización y plazo fijo en 24 horas. Cuéntanos tu vehículo, el acabado y tu presupuesto — nosotros nos encargamos del resto.",
+      button: "Cotización Gratis",
+    },
     items: [
       {
+        slug: "color-change",
         title: "Cambio de Color Completo",
         desc: "Transformación exterior completa en cualquier acabado: mate, satín, brillante, cromo o color-shift. La pintura queda protegida por debajo.",
-        icon: "car",
+        image: IMG.matteNavy,
+        imageAlt: "SUV de lujo envuelta en vinilo azul marino mate con rines negros",
       },
       {
+        slug: "partial-wraps",
         title: "Wraps Parciales y Acentos",
         desc: "Cofres, techos, espejos, alerones y franjas. Máximo impacto visual con un presupuesto puntual.",
-        icon: "layers",
+        image: IMG.satinEmerald,
+        imageAlt: "Auto deportivo clásico estilo 911 envuelto en vinilo esmeralda satín",
       },
       {
+        slug: "ppf",
         title: "Película de Protección de Pintura",
         desc: "El PPF auto-reparable protege contra piedras, rayones y rayos UV. Blindaje invisible para zonas de alto impacto o todo el cuerpo.",
-        icon: "shield",
+        image: IMG.install,
+        imageAlt: "Instalador con guantes negros alisando vinilo sobre un panel con espátula",
       },
       {
+        slug: "chrome-delete",
         title: "Chrome Delete",
         desc: "Elimina el cromo de molduras, parrillas y marcos de ventanas en negro satín o brillante para una postura limpia y agresiva.",
-        icon: "x",
+        image: IMG.chromeShift,
+        imageAlt: "Superdeportivo envuelto en vinilo cromo satín color-shift bajo luces de estudio",
       },
       {
+        slug: "fleet-branding",
         title: "Branding de Flotas y Comercial",
         desc: "Vallas rodantes que trabajan 24/7. Diseño, impresión e instalación para una van o flotas completas.",
-        icon: "truck",
+        image: IMG.hero,
+        imageAlt: "Cupé envuelto en vinilo gris gunmetal mate con iluminación naranja en un estudio oscuro",
       },
       {
+        slug: "custom-livery",
         title: "Diseño de Livery Personalizado",
         desc: "Gráficos únicos de show car diseñados internamente e impresos en vinilo premium de alta calidad.",
-        icon: "pen",
+        image: IMG.raceLivery,
+        imageAlt: "Auto de pista con livery geométrico impreso en blanco, negro y verde lima",
+      },
+    ],
+    details: [
+      {
+        slug: "color-change",
+        tagline: "Cualquier color que imagines — más de 2,000 opciones.",
+        intro:
+          "El cambio de color completo es la forma más rápida de lograr un look de fábrica en el color exacto que quieres, con la pintura protegida todo el tiempo.",
+        paragraphs: [
+          "Elige entre más de 2,000 colores en acabados superbrillante, brillante, satín, mate, metálico, cepillado y texturizado. Si lo puedes imaginar, hay una película para eso.",
+          "Un wrap completo se instala en menos de una semana — y cuando quieras cambiar de look, la película se retira en 6–8 horas sin dejar residuo en la pintura original. Perfecto para autos nuevos o rentados.",
+        ],
+        features: [
+          "Más de 2,000 colores en 7 familias de acabado",
+          "Wrap exterior completo en 4–6 días",
+          "Interior de puertas y bordes escondidos para un look de fábrica",
+          "Protege la pintura original de rayos UV y desgaste",
+          "Removible sin residuo",
+        ],
+        specs: [
+          { label: "Duración", value: "4–6 días" },
+          { label: "Garantía", value: "5 años por escrito" },
+          { label: "Acabados", value: "Mate · Satín · Brillante · Metálico · Color-shift" },
+        ],
+        images: [
+          { src: IMG.chromeShift, alt: "Superdeportivo envuelto en vinilo cromo satín color-shift bajo luces de estudio" },
+          { src: IMG.satinEmerald, alt: "Auto deportivo clásico estilo 911 envuelto en vinilo esmeralda satín" },
+        ],
+      },
+      {
+        slug: "partial-wraps",
+        tagline: "Gran impacto visual, presupuesto puntual.",
+        intro:
+          "Techos, cofres, espejos, alerones o un dos tonos — un wrap parcial cambia el carácter de tu auto en horas, no en días.",
+        paragraphs: [
+          "El trabajo parcial protege los paneles más expuestos de rayos UV y desgaste mientras le da un acento único a tu auto.",
+          "Un panel individual se instala en 1–2 horas, con toda la gama de más de 2,000 colores disponible — incluidos impresiones personalizadas.",
+        ],
+        features: [
+          "Techos, cofres, espejos, alerones y franjas",
+          "Paneles individuales en 1–2 horas",
+          "Acabados dos tonos mitad y mitad",
+          "Toda la gama de colores más impresiones custom",
+        ],
+        specs: [
+          { label: "Duración", value: "1–2 días" },
+          { label: "Garantía", value: "3 años por escrito" },
+          { label: "Zonas", value: "Techo · Cofre · Espejos · Franjas" },
+        ],
+        images: [
+          { src: IMG.matteNavy, alt: "SUV de lujo envuelta en vinilo azul marino mate con rines negros" },
+          { src: IMG.chromeShift, alt: "Superdeportivo envuelto en vinilo cromo satín color-shift bajo luces de estudio" },
+        ],
+      },
+      {
+        slug: "ppf",
+        tagline: "Blindaje invisible que se auto-repara.",
+        intro:
+          "La película de protección auto-reparable blinda tu pintura contra piedras, rayones y rayos UV — invisible a la vista, imposible de ignorar al vender.",
+        paragraphs: [
+          "La capa superior de la película disipa los rayones leves con el calor, manteniendo los paneles impecables año tras año.",
+          "Disponible para zonas de alto impacto — frente, bordes de puertas, faldones — o como traje completo para máxima cobertura.",
+        ],
+        features: [
+          "Capa superior auto-reparable",
+          "Protege contra piedras y rayones",
+          "Acabado brillante o satín",
+          "Zonas de alto impacto o cuerpo completo",
+        ],
+        specs: [
+          { label: "Duración", value: "1–3 días" },
+          { label: "Garantía", value: "5 años por escrito" },
+          { label: "Cobertura", value: "Frente · Track pack · Cuerpo completo" },
+        ],
+        images: [
+          { src: IMG.install, alt: "Instalador con guantes negros alisando vinilo sobre un panel con espátula" },
+          { src: IMG.matteNavy, alt: "SUV de lujo envuelta en vinilo azul marino mate con rines negros" },
+        ],
+      },
+      {
+        slug: "chrome-delete",
+        tagline: "El look black-pack, acabado de fábrica.",
+        intro:
+          "El cromo no es para todos. Eliminamos las molduras, parrillas y marcos de ventanas en negro satín o brillante para una postura limpia y agresiva.",
+        paragraphs: [
+          "Nuestro proceso de chrome delete está pulido en cientos de instalaciones: cada pieza se retira, envuelve o reemplaza con precisión para un acabado de fábrica.",
+          "El look black-optics sin el precio de agencia — completado en un solo día.",
+        ],
+        features: [
+          "Molduras, parrillas y marcos de ventanas",
+          "Negro satín o negro brillante",
+          "Completado en un día",
+          "Bordes precisos, acabado de fábrica",
+        ],
+        specs: [
+          { label: "Duración", value: "1 día" },
+          { label: "Garantía", value: "3 años por escrito" },
+          { label: "Acabado", value: "Negro satín · Negro brillante" },
+        ],
+        images: [
+          { src: IMG.raceLivery, alt: "Auto de pista con livery geométrico impreso en blanco, negro y verde lima" },
+          { src: IMG.hero, alt: "Cupé envuelto en vinilo gris gunmetal mate con iluminación naranja en un estudio oscuro" },
+        ],
+      },
+      {
+        slug: "fleet-branding",
+        tagline: "Vallas rodantes que trabajan 24/7.",
+        intro:
+          "Convierte una van o una flota completa en publicidad móvil con diseño, impresión e instalación bajo un mismo techo.",
+        paragraphs: [
+          "Nos encargamos de todo internamente: arte, impresión en vinilo cast premium e instalación programada alrededor de tu operación.",
+          "Las películas duraderas mantienen tu marca impecable durante años de servicio diario — y el retiro del wrap es limpio cuando rotas los vehículos.",
+        ],
+        features: [
+          "Diseño, impresión e instalación",
+          "De una van a flotas completas",
+          "Vinilo cast premium para servicio diario",
+          "Programado alrededor de tus tiempos muertos",
+        ],
+        specs: [
+          { label: "Duración", value: "Por proyecto" },
+          { label: "Garantía", value: "3–5 años por escrito" },
+          { label: "Incluye", value: "Diseño · Impresión · Instalación" },
+        ],
+        images: [
+          { src: IMG.hero, alt: "Cupé envuelto en vinilo gris gunmetal mate con iluminación naranja en un estudio oscuro" },
+          { src: IMG.install, alt: "Instalador con guantes negros alisando vinilo sobre un panel con espátula" },
+        ],
+      },
+      {
+        slug: "custom-livery",
+        tagline: "Gráficos únicos, calidad show-car.",
+        intro:
+          "Cuando un solo color no basta, nuestro equipo de diseño interno crea liveries e impresiones personalizadas para tus proyectos más ambiciosos.",
+        paragraphs: [
+          "Diseñamos, imprimimos e instalamos cualquier gráfico de cualquier tamaño — desde liveries de competencia hasta wraps temáticos completos.",
+          "Imprimimos únicamente sobre películas 3M premium con laminados calificados para más de 10 años de durabilidad exterior.",
+        ],
+        features: [
+          "Equipo de diseño interno",
+          "Impresión en películas 3M premium",
+          "Más de 10 años de durabilidad exterior",
+          "Liveries de competencia, temas e impresiones completas",
+        ],
+        specs: [
+          { label: "Duración", value: "1–2 semanas" },
+          { label: "Garantía", value: "5 años por escrito" },
+          { label: "Incluye", value: "Diseño · Impresión · Instalación" },
+        ],
+        images: [
+          { src: IMG.raceLivery, alt: "Auto de pista con livery geométrico impreso en blanco, negro y verde lima" },
+          { src: IMG.satinEmerald, alt: "Auto deportivo clásico estilo 911 envuelto en vinilo esmeralda satín" },
+        ],
       },
     ],
   },
@@ -468,30 +912,122 @@ export const es: typeof en = {
     description:
       "Una selección de instalaciones recientes directo de nuestros talleres. Cada borde recogido, cada costura oculta.",
     badge: "Envuelto",
+    viewProject: "Ver proyecto",
+    seeAll: "Ver todos los trabajos",
+    backToGallery: "Todos los trabajos recientes",
+    backToHome:"Volver al inicio",
+    cta: {
+      title: "¿Quieres el tuyo siguiente?",
+      description:
+        "Cotización y plazo fijo en 24 horas. Tú traes el auto — nosotros el wrap.",
+      button: "Cotización Gratis",
+    },
     items: [
       {
+        slug: "chameleon-chrome",
         src: IMG.chromeShift,
         alt: "Superdeportivo envuelto en vinilo cromo satín color-shift de púrpura a azul bajo luces de estudio",
         title: "Chrome Camaleón",
         detail: "Lamborghini Aventador · Satin Color-Shift",
       },
       {
+        slug: "abyss-blue",
         src: IMG.matteNavy,
         alt: "SUV de lujo envuelta en vinilo azul marino mate con rines negros",
         title: "Azul Abismo",
         detail: "BMW X7 · Metálico Mate",
       },
       {
+        slug: "british-emerald",
         src: IMG.satinEmerald,
         alt: "Auto deportivo clásico estilo 911 envuelto en vinilo esmeralda satín",
         title: "Esmeralda Británica",
         detail: "Porsche 911 · Satín",
       },
       {
+        slug: "voltage-livery",
         src: IMG.raceLivery,
         alt: "Auto de pista con livery geométrico impreso en blanco, negro y verde lima",
         title: "Livery Voltage",
         detail: "GT4 de Pista · Impresión Personalizada",
+      },
+    ],
+    details: [
+      {
+        slug: "chameleon-chrome",
+        tagline: "Un auto, dos colores — depende de la luz.",
+        intro:
+          "Wrap externo completo en satín color-shift de púrpura a azul que cambia de personalidad con cada ángulo y cada fuente de luz.",
+        paragraphs: [
+          "La película color-shift se aplicó panel por panel, con cada borde recogido y cada costura alineada para que el cambio de color se lea continuo en toda la carrocería.",
+          "Se agregó una capa de protección sobre el wrap para facilitar la limpieza y extender la vida del acabado.",
+        ],
+        specs: [
+          { label: "Vehículo", value: "Lamborghini Aventador" },
+          { label: "Acabado", value: "Color-shift satín" },
+          { label: "Duración", value: "1 semana" },
+        ],
+        images: [
+          { src: IMG.matteNavy, alt: "SUV de lujo envuelta en vinilo azul marino mate con rines negros" },
+          { src: IMG.satinEmerald, alt: "Auto deportivo clásico estilo 911 envuelto en vinilo esmeralda satín" },
+        ],
+      },
+      {
+        slug: "abyss-blue",
+        tagline: "Azul marino profundo con postura stealth.",
+        intro:
+          "Cambio de color completo a metálico mate azul marino profundo, cerrado con rines negros para un look totalmente stealth.",
+        paragraphs: [
+          "Las películas mate exigen una instalación impecable: cualquier imperfección se transparenta, así que la preparación y limpieza toman tanto tiempo como el wrap mismo.",
+          "El contraste entre la carrocería azul profundo y los rines negros le da a esta X7 una presencia que el brillante simplemente no iguala.",
+        ],
+        specs: [
+          { label: "Vehículo", value: "BMW X7" },
+          { label: "Acabado", value: "Metálico mate" },
+          { label: "Duración", value: "5–6 días" },
+        ],
+        images: [
+          { src: IMG.chromeShift, alt: "Superdeportivo envuelto en vinilo cromo satín color-shift de púrpura a azul bajo luces de estudio" },
+          { src: IMG.satinEmerald, alt: "Auto deportivo clásico estilo 911 envuelto en vinilo esmeralda satín" },
+        ],
+      },
+      {
+        slug: "british-emerald",
+        tagline: "Carrocería clásica, esmeralda moderno.",
+        intro:
+          "Una silueta 911 atemporal reinventada en esmeralda satín — forma de herencia con un acabado totalmente contemporáneo.",
+        paragraphs: [
+          "El satín es el acabado más difícil de fingir y el más fácil de amar: difumina la luz sobre la carrocería y resalta cada línea original de la carrocería.",
+          "Espejos y acentos se envolvieron en tonos a juego para un look continuo, como salido de fábrica.",
+        ],
+        specs: [
+          { label: "Vehículo", value: "Porsche 911" },
+          { label: "Acabado", value: "Satín" },
+          { label: "Duración", value: "4–5 días" },
+        ],
+        images: [
+          { src: IMG.matteNavy, alt: "SUV de lujo envuelta en vinilo azul marino mate con rines negros" },
+          { src: IMG.chromeShift, alt: "Superdeportivo envuelto en vinilo cromo satín color-shift de púrpura a azul bajo luces de estudio" },
+        ],
+      },
+      {
+        slug: "voltage-livery",
+        tagline: "Un livery hecho para verse a alta velocidad.",
+        intro:
+          "Livery geométrico personalizado — blanco, negro y verde lima — impreso e instalado para este GT4 de pista.",
+        paragraphs: [
+          "El diseño se dibujó internamente, se imprimió en vinilo cast premium y se laminó en mate para resistir escombros de pista y derrames de combustible.",
+          "Cada panel se escaneó y cortó para que los gráficos queden perfectamente alineados entre costuras, puertas y el enorme alerón trasero.",
+        ],
+        specs: [
+          { label: "Vehículo", value: "GT4 de Pista" },
+          { label: "Acabado", value: "Impresión custom · Laminado mate" },
+          { label: "Duración", value: "2 semanas" },
+        ],
+        images: [
+          { src: IMG.hero, alt: "Cupé envuelto en vinilo gris gunmetal mate con iluminación naranja en un estudio oscuro" },
+          { src: IMG.chromeShift, alt: "Superdeportivo envuelto en vinilo cromo satín color-shift de púrpura a azul bajo luces de estudio" },
+        ],
       },
     ],
   },
@@ -690,6 +1226,8 @@ export const es: typeof en = {
     explore: "Explora",
     visit: "Visítanos",
     hours: "Lun–Sáb · 8:00 – 18:00",
+    mapTitle: "Ubicación del estudio Iconos en Google Maps",
+    directions: "Cómo llegar",
     rights: "Todos los derechos reservados.",
     tagline: "Convierte tu auto en un icono · Garantía de 5 años",
   },
