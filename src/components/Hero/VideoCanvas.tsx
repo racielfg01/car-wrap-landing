@@ -18,10 +18,11 @@ const SEEK_THRESHOLD = 0.02;
  *    frame-accurate (streaming range-requests + sparse keyframes made every
  *    seek coarse and slow). Fallbacks: save-data clients or a failed fetch
  *    keep the streaming mode.
- * 2. Scrubbing maps scroll progress DIRECTLY to `currentTime` — no easing —
- *    and allows one seek at a time, unlocking on the presented frame
- *    (requestVideoFrameCallback) or on `seeked`, whichever comes first.
- *    The video therefore always matches the scroll and never runs ahead.
+ * 2. Scrubbing maps scroll progress DIRECTLY to `currentTime` — no easing,
+ *    no pipeline. Assigning `currentTime` while a previous seek is in
+ *    flight makes the browser discard the old one and chase the new
+ *    target. The video naturally trails by one frame of latency during
+ *    fast scrolls and catches up instantly when scrolling stops.
  * 3. Seeks pause while the hero is off-screen.
  *
  * `prefers-reduced-motion` parks the clip on the first frame.
@@ -40,9 +41,6 @@ export default function VideoCanvas({
   mobilePoster?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const targetRef = useRef(0);
-  const pendingRef = useRef(false);
-  const dirtyRef = useRef(false);
   const visibleRef = useRef(true);
   const blobUrlRef = useRef<string | undefined>(undefined);
   const reduced = useReducedMotion();
@@ -62,44 +60,23 @@ export default function VideoCanvas({
   const activeSrc = isMobile && mobileSrc ? mobileSrc : src;
   const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
 
-  const requestSeek = useCallback(() => {
-    const video = videoRef.current;
-    if (!video || !visibleRef.current || video.readyState < 1) return;
+  const seekTo = useCallback(
+    (progress: number) => {
+      const video = videoRef.current;
+      if (!video || !visibleRef.current || video.readyState < 1) return;
 
-    if (reduced) {
-      if (video.currentTime !== 0) video.currentTime = 0;
-      return;
-    }
-
-    // One seek at a time; queue the latest target if one is in flight.
-    if (pendingRef.current) {
-      dirtyRef.current = true;
-      return;
-    }
-
-    const next = targetRef.current * video.duration;
-    if (!Number.isFinite(next)) return;
-    if (Math.abs(next - video.currentTime) < SEEK_THRESHOLD) return;
-
-    pendingRef.current = true;
-    video.currentTime = next;
-  }, [reduced]);
-
-  // Gate: `seeked` always fires when the seek operation completes. Then run
-  // the queued seek if the scroll kept moving while this one was in flight.
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const onSeeked = () => {
-      pendingRef.current = false;
-      if (dirtyRef.current) {
-        dirtyRef.current = false;
-        requestSeek();
+      if (reduced) {
+        if (video.currentTime !== 0) video.currentTime = 0;
+        return;
       }
-    };
-    video.addEventListener("seeked", onSeeked);
-    return () => video.removeEventListener("seeked", onSeeked);
-  }, [requestSeek]);
+
+      const next = progress * video.duration;
+      if (!Number.isFinite(next)) return;
+      if (Math.abs(next - video.currentTime) < SEEK_THRESHOLD) return;
+      video.currentTime = next;
+    },
+    [reduced],
+  );
 
   // Seeks only while the hero is on screen.
   useEffect(() => {
@@ -111,24 +88,22 @@ export default function VideoCanvas({
     const io = new IntersectionObserver(
       ([entry]) => {
         visibleRef.current = entry.isIntersecting;
-        if (entry.isIntersecting) requestSeek();
+        if (entry.isIntersecting) seekTo(progress.get());
       },
       { threshold: 0 },
     );
     io.observe(video);
     return () => io.disconnect();
-  }, [requestSeek]);
+  }, [seekTo, progress]);
 
   // Sync on mount (restored scroll positions start at their frame).
   useEffect(() => {
-    targetRef.current = progress.get();
-    requestSeek();
+    seekTo(progress.get());
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al montar
   }, []);
 
   useMotionValueEvent(progress, "change", (v) => {
-    targetRef.current = v;
-    requestSeek();
+    seekTo(v);
   });
 
   // Whole-clip blob: near-instant, frame-accurate seeks. The SSR markup
@@ -168,7 +143,7 @@ export default function VideoCanvas({
         if (activePoster) video.poster = activePoster;
         video.load();
         // Sync to wherever the scroll is right now.
-        requestSeek();
+        seekTo(progress.get());
       })
       .catch(() => {
         if (!controller.signal.aborted) streamingFallback();
@@ -181,7 +156,7 @@ export default function VideoCanvas({
         blobUrlRef.current = undefined;
       }
     };
-  }, [activeSrc, activePoster, requestSeek]);
+  }, [activeSrc, activePoster, seekTo, progress]);
 
   return (
     <div className="absolute inset-0">
