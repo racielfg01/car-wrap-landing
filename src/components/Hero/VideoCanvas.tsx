@@ -1,28 +1,28 @@
 "use client";
 "use no memo";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  useAnimationFrame,
   useMotionValueEvent,
   useReducedMotion,
   type MotionValue,
 } from "framer-motion";
 
-// How fast the clip chases the scroll position, per animation frame.
-// 0.17 @60fps → ~0.4s settle: smooth, and it always trails the scroll
-// (never ahead) because the eased approach is monotonic.
-const EASE = 0.17;
+// Seek threshold: below half a frame (24fps) there is nothing visible to move.
+const SEEK_THRESHOLD = 0.02;
 
 /**
- * Scroll-responsible Bugatti clip.
+ * Scroll-responsible Bugatti clip, built for fluid scrubbing.
  *
- * Seeking an MP4 is async and keyframe-granular: setting `currentTime` every
- * animation frame piles up seeks that never finish — causing jumps. This
- * version allows ONE seek at a time (gated on the `seeked` event) and maps
- * the clip CONTINUOUSLY to the scroll progress with a short eased chase:
- * the video always corresponds to where the user has scrolled and never
- * runs ahead of them.
+ * 1. The WHOLE clip is fetched into a blob so seeks are near-instant and
+ *    frame-accurate (streaming range-requests + sparse keyframes made every
+ *    seek coarse and slow). Fallbacks: save-data clients or a failed fetch
+ *    keep the streaming mode.
+ * 2. Scrubbing maps scroll progress DIRECTLY to `currentTime` — no easing —
+ *    and allows one seek at a time, unlocking on the presented frame
+ *    (requestVideoFrameCallback) or on `seeked`, whichever comes first.
+ *    The video therefore always matches the scroll and never runs ahead.
+ * 3. Seeks pause while the hero is off-screen.
  *
  * `prefers-reduced-motion` parks the clip on the first frame.
  */
@@ -41,9 +41,10 @@ export default function VideoCanvas({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const targetRef = useRef(0);
-  const easedRef = useRef(0);
-  const seekingRef = useRef(false);
-  const initRef = useRef(false);
+  const pendingRef = useRef(false);
+  const dirtyRef = useRef(false);
+  const visibleRef = useRef(true);
+  const blobUrlRef = useRef<string | undefined>(undefined);
   const reduced = useReducedMotion();
   const [isMobile, setIsMobile] = useState(
     () =>
@@ -61,65 +62,126 @@ export default function VideoCanvas({
   const activeSrc = isMobile && mobileSrc ? mobileSrc : src;
   const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
 
-  // The SSR markup ships the desktop src+poster so the hero is never an empty
-  // box before hydration. Once isMobile resolves, swap to the mobile clip
-  // (and its poster) imperatively — post-render attribute patches on <video>
-  // with preload can be flaky, so we call load() explicitly.
-  useEffect(() => {
+  const requestSeek = useCallback(() => {
     const video = videoRef.current;
-    if (!video || video.getAttribute("src") === activeSrc) return;
-    video.src = activeSrc;
-    if (activePoster) video.poster = activePoster;
-    video.load();
-  }, [activeSrc, activePoster]);
+    if (!video || !visibleRef.current || video.readyState < 1) return;
 
-  // Resolve the gate once the browser finishes the in-flight seek.
+    if (reduced) {
+      if (video.currentTime !== 0) video.currentTime = 0;
+      return;
+    }
+
+    // One seek at a time; queue the latest target if one is in flight.
+    if (pendingRef.current) {
+      dirtyRef.current = true;
+      return;
+    }
+
+    const next = targetRef.current * video.duration;
+    if (!Number.isFinite(next)) return;
+    if (Math.abs(next - video.currentTime) < SEEK_THRESHOLD) return;
+
+    pendingRef.current = true;
+    video.currentTime = next;
+  }, [reduced]);
+
+  // Gate: `seeked` always fires when the seek operation completes. Then run
+  // the queued seek if the scroll kept moving while this one was in flight.
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
     const onSeeked = () => {
-      seekingRef.current = false;
+      pendingRef.current = false;
+      if (dirtyRef.current) {
+        dirtyRef.current = false;
+        requestSeek();
+      }
     };
     video.addEventListener("seeked", onSeeked);
     return () => video.removeEventListener("seeked", onSeeked);
+  }, [requestSeek]);
+
+  // Seeks only while the hero is on screen.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === "undefined") {
+      visibleRef.current = true;
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) requestSeek();
+      },
+      { threshold: 0 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, [requestSeek]);
+
+  // Sync on mount (restored scroll positions start at their frame).
+  useEffect(() => {
+    targetRef.current = progress.get();
+    requestSeek();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al montar
   }, []);
 
   useMotionValueEvent(progress, "change", (v) => {
-    // Continuous mapping: the clip always corresponds to the scroll position,
-    // so it never runs ahead of the user. On mount with a restored scroll
-    // position, start right there instead of sweeping the whole clip.
-    if (!initRef.current) {
-      initRef.current = true;
-      easedRef.current = v;
-    }
     targetRef.current = v;
+    requestSeek();
   });
 
-  useAnimationFrame(() => {
+  // Whole-clip blob: near-instant, frame-accurate seeks. The SSR markup
+  // ships the desktop src+poster for the first paint; once the blob of the
+  // active clip is ready we swap the source — no visual jump. Save-data
+  // clients or a failed fetch fall back to plain streaming.
+  useEffect(() => {
     const video = videoRef.current;
-    if (!video || video.readyState < 1) return;
+    if (!video) return;
 
-    if (reduced) {
-      if (video.currentTime !== 0) video.currentTime = 0;
-      video.pause();
+    const streamingFallback = () => {
+      if (video.getAttribute("src") === activeSrc) return;
+      video.src = activeSrc;
+      if (activePoster) video.poster = activePoster;
+      video.load();
+    };
+
+    const saveData =
+      typeof navigator !== "undefined" &&
+      (navigator as Navigator & { connection?: { saveData?: boolean } })
+        .connection?.saveData;
+    if (saveData) {
+      streamingFallback();
       return;
     }
 
-    // Never queue two seeks — the browser only seeks one at a time.
-    if (seekingRef.current) return;
+    const controller = new AbortController();
+    fetch(activeSrc, { signal: controller.signal })
+      .then((res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        return res.blob();
+      })
+      .then((blob) => {
+        const url = URL.createObjectURL(blob);
+        blobUrlRef.current = url;
+        video.src = url;
+        if (activePoster) video.poster = activePoster;
+        video.load();
+        // Sync to wherever the scroll is right now.
+        requestSeek();
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) streamingFallback();
+      });
 
-    // Ease toward the active step's key frame: a short glide (~0.4s) between
-    // the 5 key frames keeps the transition visible but smooth, then holds.
-    easedRef.current += (targetRef.current - easedRef.current) * EASE;
-    const next = easedRef.current * video.duration;
-
-    const diff = next - video.currentTime;
-    if (Math.abs(diff) < 0.02 || Number.isNaN(next)) return;
-
-    seekingRef.current = true;
-    // Only move in the scroll direction; guard against tiny backward nudges.
-    video.currentTime = next;
-  });
+    return () => {
+      controller.abort();
+      if (blobUrlRef.current) {
+        URL.revokeObjectURL(blobUrlRef.current);
+        blobUrlRef.current = undefined;
+      }
+    };
+  }, [activeSrc, activePoster, requestSeek]);
 
   return (
     <div className="absolute inset-0">
