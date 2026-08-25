@@ -97,7 +97,11 @@ export default function VideoCanvas({
   }, [seekTo, progress]);
 
   // Sync on mount (restored scroll positions start at their frame).
+  // Also ensure the video never auto-plays (muted + playsInline triggers
+  // browser autoplay policy on some engines).
   useEffect(() => {
+    const video = videoRef.current;
+    if (video) video.pause();
     seekTo(progress.get());
     // eslint-disable-next-line react-hooks/exhaustive-deps -- solo al montar
   }, []);
@@ -119,6 +123,7 @@ export default function VideoCanvas({
       video.src = activeSrc;
       if (activePoster) video.poster = activePoster;
       video.load();
+      video.pause();
     };
 
     const saveData =
@@ -142,6 +147,7 @@ export default function VideoCanvas({
         video.src = url;
         if (activePoster) video.poster = activePoster;
         video.load();
+        video.pause();
         // Sync to wherever the scroll is right now.
         seekTo(progress.get());
       })
