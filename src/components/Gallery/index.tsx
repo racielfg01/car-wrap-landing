@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import SectionHeading from "../SectionHeading";
-import GalleryGrid from "./GalleryGrid";
+import RadialCarousel from "./RadialCarousel";
 import { dictionaries, type Locale } from "@/lib/dictionaries";
 
 export default function Gallery({ locale }: { locale: Locale }) {
@@ -15,7 +15,7 @@ export default function Gallery({ locale }: { locale: Locale }) {
           <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
         </div>
 
-        <GalleryGrid items={t.items} locale={locale} badge={t.badge} viewProject={t.viewProject} />
+        <RadialCarousel items={t.items} locale={locale} badge={t.badge} viewProject={t.viewProject} />
 
         <div className="mt-12 text-center">
           <Link href={`/${locale}/gallery`} className="btn-ghost">
