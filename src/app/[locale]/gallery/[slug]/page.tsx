@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dictionaries, type Dict } from "@/lib/dictionaries";
 import { getLocale } from "@/lib/i18n";
+import { getProjectImages } from "@/lib/images";
 
 type GalleryDetail = Dict["gallery"]["details"][number];
 
@@ -40,6 +41,10 @@ export default async function GalleryDetailPage({
   const item = t.items.find((i) => i.slug === slug);
   const detail: GalleryDetail | undefined = t.details.find((d) => d.slug === slug);
   if (!item || !detail) notFound();
+
+  // Orden de imágenes en la galería del detalle: main primero, luego antes,
+  // luego el resto (verde-lima no tiene main, así que entra directo).
+  const projectImages = getProjectImages(slug);
 
   return (
     <main id="main" className="flex-1">
@@ -114,14 +119,14 @@ export default async function GalleryDetailPage({
             {t.eyebrow}
           </h2>
           <div className="mt-5 grid gap-6 sm:grid-cols-2">
-            {detail.images.map((img) => (
+            {projectImages.map((src) => (
               <div
-                key={img.src}
+                key={src}
                 className="relative aspect-[16/10] overflow-hidden rounded-xl border border-zinc-800"
               >
                 <Image
-                  src={img.src}
-                  alt={img.alt}
+                  src={src}
+                  alt={item.title}
                   fill
                   loading="lazy"
                   sizes="(max-width: 640px) 100vw, 50vw"
