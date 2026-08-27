@@ -3,10 +3,11 @@
 import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import emailjs from "@emailjs/browser";
 import { motion, type Variants } from "framer-motion";
 import { createQuoteSchema, type QuoteFormValues } from "@/lib/quote-schema";
 import { dictionaries, type Locale } from "@/lib/dictionaries";
+
+const WHATSAPP_NUMBER = "5355552443";
 
 const formMotion: Variants = {
   hidden: { opacity: 0, y: 32 },
@@ -52,36 +53,24 @@ export default function QuoteForm({ locale }: { locale: Locale }) {
     },
   });
 
-  const onSubmit = async (data: QuoteFormValues) => {
-    const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "";
-    const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "";
-    const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "";
+  const onSubmit = (data: QuoteFormValues) => {
+    const lines = [
+      `*Solicitud de cotización — Iconos*`,
+      ``,
+      `*Nombre:* ${data.name}`,
+      `*Email:* ${data.email}`,
+      `*Teléfono:* ${data.phone}`,
+      `*Vehículo:* ${data.vehicle}`,
+      `*Servicio:* ${data.service}`,
+      data.message.trim() ? `*Mensaje:* ${data.message.trim()}` : "",
+    ].filter(Boolean);
 
-    if (!serviceId || !templateId || !publicKey) {
-      setStatus("error");
-      return;
-    }
+    const url =
+      `https://wa.me/${WHATSAPP_NUMBER}?text=` + encodeURIComponent(lines.join("\n"));
 
-    setStatus("sending");
-    try {
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          from_name: data.name,
-          reply_to: data.email,
-          phone: data.phone,
-          vehicle: data.vehicle,
-          service: data.service,
-          message: data.message || "—",
-        },
-        { publicKey },
-      );
-      setStatus("success");
-      reset();
-    } catch {
-      setStatus("error");
-    }
+    window.open(url, "_blank", "noopener,noreferrer");
+    setStatus("success");
+    reset();
   };
 
   return (
