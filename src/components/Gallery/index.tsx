@@ -9,7 +9,7 @@ export default function Gallery({ locale }: { locale: Locale }) {
   const t = dictionaries[locale].gallery;
 
   return (
-    <section id="gallery" className="bg-zinc-900/40 py-24 lg:py-32" aria-labelledby="gallery-title">
+    <section id="gallery" className="overflow-x-clip bg-zinc-900/40 py-24 lg:py-32" aria-labelledby="gallery-title">
       <div className="container-x">
         <div id="gallery-title">
           <SectionHeading eyebrow={t.eyebrow} title={t.title} description={t.description} />
