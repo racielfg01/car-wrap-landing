@@ -48,11 +48,13 @@ export default function HomeSections({
 
 function LazyQuoteForm({ locale }: { locale: Locale }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(
-    () => typeof window !== "undefined" && window.location.hash === "#quote",
-  );
+  const [near, setNear] = useState(false);
 
   useEffect(() => {
+    if (window.location.hash === "#quote") {
+      const id = setTimeout(() => setNear(true), 0);
+      return () => clearTimeout(id);
+    }
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
