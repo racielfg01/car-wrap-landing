@@ -117,7 +117,7 @@ export default function HeroTextOverlays({
       <motion.div
         ref={bottomRef}
         style={{ opacity: 0 }}
-        className="absolute inset-x-6 max-sm:bottom-20 sm:top-[65%] lg:top-[62%] flex justify-center"
+        className="absolute inset-x-6 max-sm:bottom-20 sm:top-[65%] lg:top-[62%] z-10 flex justify-center pointer-events-auto"
       >
         <div className="flex flex-col items-center gap-6">
           <p className="max-w-2xl text-center font-display text-2xl font-extrabold uppercase tracking-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)] sm:text-3xl md:text-4xl">
