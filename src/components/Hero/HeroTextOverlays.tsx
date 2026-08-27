@@ -6,6 +6,15 @@ import { AnimatePresence, motion, useMotionValueEvent, useTransform, type Motion
 import { stepForProgress } from "./hero-steps";
 import type { Dict } from "@/lib/dictionaries";
 
+function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>) {
+  const hash = e.currentTarget.getAttribute("href");
+  if (!hash || !hash.startsWith("#")) return;
+  const target = document.querySelector<HTMLElement>(hash);
+  if (!target) return;
+  e.preventDefault();
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 // Header (título) fades out as step 1 begins; CTA fades in during the last step.
 const TITLE_FADE_START = 0.12;
 const TITLE_FADE_END = 0.2;
@@ -115,13 +124,13 @@ export default function HeroTextOverlays({
             {hero.ctaHeadlineA} <span className="text-blaze">{hero.ctaHeadlineB}</span>
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <a href="#quote" className="btn-primary">
+            <a href="#quote" onClick={scrollToSection} className="btn-primary">
               {hero.cta}
               <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
-            <a href="#gallery" className="btn-ghost">
+            <a href="#gallery" onClick={scrollToSection} className="btn-ghost">
               {hero.viewWork}
             </a>
           </div>
