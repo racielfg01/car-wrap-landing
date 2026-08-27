@@ -85,7 +85,7 @@ export default function QuoteForm({ locale }: { locale: Locale }) {
   };
 
   return (
-    <section id="quote" className="py-24 lg:py-32" aria-labelledby="quote-title">
+    <section className="py-24 lg:py-32" aria-labelledby="quote-title">
       <div className="container-x grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:items-start">
         <motion.div
           variants={formMotion}

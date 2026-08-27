@@ -48,7 +48,9 @@ export default function HomeSections({
 
 function LazyQuoteForm({ locale }: { locale: Locale }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
+  const [near, setNear] = useState(
+    () => typeof window !== "undefined" && window.location.hash === "#quote",
+  );
 
   useEffect(() => {
     const el = ref.current;
@@ -71,7 +73,7 @@ function LazyQuoteForm({ locale }: { locale: Locale }) {
   }, []);
 
   return (
-    <div ref={ref} style={{ minHeight: near ? undefined : 880 }}>
+    <div ref={ref} id="quote" style={{ minHeight: near ? undefined : 880 }}>
       {near ? <QuoteForm locale={locale} /> : null}
     </div>
   );
