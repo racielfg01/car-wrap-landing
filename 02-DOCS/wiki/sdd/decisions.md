@@ -64,3 +64,17 @@ Format: date, decision, options considered, why.
   Chrome remains the browser for the quality gate, WCAG checks and Lighthouse.
 - **Role kept for Lightpanda:** fast functional smoke tests of routes, forms and links. It is not a
   replacement for the Chrome E2E.
+
+## 2026-10-30 — Hero poster fallback
+
+- **Decision:** add `/buggatti-desktop-poster.jpg` (59 KB, 1280×720, frame at 5 s) and assign
+  `activePoster` to the video as soon as the active viewport changes, before the full clip fetch.
+- **Options considered:**
+  - Poster path: recreate `/images/buggatti-ezgif/ezgif-frame-001.jpg` / add a root-level asset
+    next to the mobile poster. Chosen: root-level, consistent naming.
+  - Poster timing: wait for the blob fetch result / apply the active poster immediately. Chosen:
+    immediately, because the mobile fetch can take tens of seconds on 4G.
+- **Why:** with every `.mp4` request held, the hero showed no image; the desktop poster was a 404
+  and the mobile poster was downloaded but unused until the fetch failed. After the fix both
+  posters render while `readyState` is 0.
+- **Out of scope:** video compression, lazy loading and TBT; separate performance change.

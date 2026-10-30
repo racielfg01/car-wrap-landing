@@ -8,7 +8,7 @@ import HeroTextOverlays from "./HeroTextOverlays";
 import { dictionaries, type Locale } from "@/lib/dictionaries";
 
 const VIDEO_SRC = "/buggatti-desktop.mp4";
-const VIDEO_POSTER = "/images/buggatti-ezgif/ezgif-frame-001.jpg";
+const VIDEO_POSTER = "/buggatti-desktop-poster.jpg";
 const VIDEO_SRC_MOBILE = "/buggatti_movil.mp4";
 const VIDEO_POSTER_MOBILE = "/buggatti_movil-poster.jpg";
 

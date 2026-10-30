@@ -60,6 +60,13 @@ export default function VideoCanvas({
   const activeSrc = isMobile && mobileSrc ? mobileSrc : src;
   const activePoster = isMobile && mobilePoster ? mobilePoster : poster;
 
+  // The SSR markup always ships the desktop poster. On mobile, show the
+  // mobile poster immediately instead of waiting for the full clip blob.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (video && activePoster) video.poster = activePoster;
+  }, [activePoster]);
+
   const seekTo = useCallback(
     (progress: number) => {
       const video = videoRef.current;

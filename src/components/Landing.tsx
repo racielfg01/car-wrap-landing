@@ -16,13 +16,13 @@ export default async function Landing({
       <FinishesMarquee locale={locale} />
       {/* <Stats locale={locale} /> */}
       <HomeSections locale={locale} />
-      {/* Posters del hero (48K/59K): el video en sí usa preload="metadata" y
-          solo descarga rangos al hacer scroll. Cada viewport precarga solo el
-          poster que usa (media = la misma consulta que decide src en VideoCanvas). */}
+      {/* Posters del hero (59K): el markup usa preload="metadata" y VideoCanvas
+          descarga el clip completo para el scrubbing. Cada viewport precarga
+          solo el poster que usa (media = la misma consulta que decide src). */}
       <link
         rel="preload"
         as="image"
-        href="/images/buggatti-ezgif/ezgif-frame-001.jpg"
+        href="/buggatti-desktop-poster.jpg"
         media="(min-width: 769px)"
       />
       <link
