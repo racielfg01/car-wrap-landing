@@ -37,3 +37,19 @@ Format: date, decision, options considered, why.
   success, without external network.
 - **Environment finding:** Playwright uses `http://localhost:3000`. Next 16 blocks dev chunks from
   `127.0.0.1` as an unrecognised origin, which prevented hydration and the lazy quote form.
+
+## 2026-10-30 — Lightpanda for E2E
+
+- **Decision:** run the quote E2E against Lightpanda by default and keep the system Chrome as a
+  fallback.
+- **Options considered:**
+  - Browser: Lightpanda / system Chrome / bundled Chromium. Chosen: Lightpanda via CDP, because it
+    is lightweight, the Playwright browser CDN is blocked here, and the suite passes against it.
+  - Server: Next dev / Next production build. Chosen: production build, because Lightpanda lacks
+    `ReadableStream.tee`, which the dev RSC runtime uses.
+- **Why:** the E2E no longer depends on a full Chrome install and exercises the production output.
+  The same assertions still pass in Chrome through `pnpm test:e2e:chrome`.
+- **Implementation:** `e2e/fixtures.ts` connects to the CDP endpoint and creates a fresh browser
+  context per test. Playwright starts Lightpanda and the production server; the binary is
+  `~/.local/bin/lightpanda` by default and `LIGHTPANDA_BIN` overrides it.
+- **Constraint:** CI must install the Lightpanda nightly binary or set `LIGHTPANDA_BIN`.

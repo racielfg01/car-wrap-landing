@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const useLightpanda = process.env.E2E_BROWSER !== "chrome";
+const baseURL = useLightpanda ? "http://localhost:3100" : "http://localhost:3000";
+const lightpanda = process.env.LIGHTPANDA_BIN ?? "lightpanda";
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -8,22 +12,39 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "list",
   use: {
-    baseURL: "http://localhost:3000",
-    trace: "on-first-retry",
+    baseURL,
+    trace: useLightpanda ? "off" : "on-first-retry",
     video: "off",
   },
   projects: [
-    {
-      name: "chrome",
-      // Uses the system Google Chrome so no browser download is required.
-      // In CI, install Chromium and drop this channel.
-      use: { ...devices["Desktop Chrome"], channel: "chrome" },
-    },
+    useLightpanda
+      ? { name: "lightpanda" }
+      : {
+          name: "chrome",
+          use: { ...devices["Desktop Chrome"], channel: "chrome" },
+        },
   ],
-  webServer: {
-    command: "pnpm dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: useLightpanda
+    ? [
+        {
+          // Lightpanda cannot run the Next dev server: it lacks
+          // ReadableStream.tee, which the dev RSC runtime uses.
+          command: "pnpm build && PORT=3100 pnpm start",
+          url: baseURL,
+          reuseExistingServer: !process.env.CI,
+          timeout: 180_000,
+        },
+        {
+          command: `LIGHTPANDA_DISABLE_TELEMETRY=true ${lightpanda} serve --host 127.0.0.1 --port 9222`,
+          url: "http://127.0.0.1:9222/json/version",
+          reuseExistingServer: !process.env.CI,
+          timeout: 30_000,
+        },
+      ]
+    : {
+        command: "pnpm dev",
+        url: baseURL,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });

@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "E2E_BROWSER=lightpanda playwright test",
+    "test:e2e:chrome": "E2E_BROWSER=chrome playwright test"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
