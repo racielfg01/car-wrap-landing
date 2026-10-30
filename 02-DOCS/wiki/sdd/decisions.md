@@ -21,3 +21,19 @@ Format: date, decision, options considered, why.
 - **Known gaps at ratification:** no test tooling, no CI, and no `engines` field yet. Principle 5
   makes the test tooling the next implementation task; principle 1 requires `engines` before the
   first production deploy.
+
+## 2026-10-30 — Quote flow test harness
+
+- **Decision:** add Vitest for unit tests in `src/lib` and Playwright for E2E of the quote flow.
+- **Options considered:**
+  - Runner: Vitest + Playwright / Jest + Playwright / Playwright only. Chosen: Vitest, because it
+    runs TypeScript with no extra transform and resolves the `@/` alias through Vite.
+  - Browser: bundled Chromium / installed system Chrome. Chosen: system Chrome via
+    `channel: "chrome"`; the Playwright CDN returns 403 from this location.
+  - Success assertion: real `wa.me` navigation / recorded `window.open` URL. Chosen: recorded URL,
+    so the test does not depend on the external service.
+- **Why:** the quote form is the conversion path; validation and URL construction are the parts we
+  own. Unit tests cover the schema boundaries; E2E covers the rendered form, both failure and
+  success, without external network.
+- **Environment finding:** Playwright uses `http://localhost:3000`. Next 16 blocks dev chunks from
+  `127.0.0.1` as an unrecognised origin, which prevented hydration and the lazy quote form.
