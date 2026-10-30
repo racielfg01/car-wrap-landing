@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // rsc-harness machine-local state and managed skills (third-party code):
+    ".rsc/**",
+    ".opencode/**",
   ]),
 ]);
 
