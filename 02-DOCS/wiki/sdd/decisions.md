@@ -53,3 +53,14 @@ Format: date, decision, options considered, why.
   context per test. Playwright starts Lightpanda and the production server; the binary is
   `~/.local/bin/lightpanda` by default and `LIGHTPANDA_BIN` overrides it.
 - **Constraint:** CI must install the Lightpanda nightly binary or set `LIGHTPANDA_BIN`.
+
+## 2026-10-30 — E2E default back to Chrome
+
+- **Decision:** `pnpm test:e2e` runs Chrome again. Lightpanda is opt-in through
+  `pnpm test:e2e:lightpanda`.
+- **Why:** Lightpanda passed the quote flow but has no rendering engine; the form controls reported
+  `5x5` boxes, so it cannot catch layout, responsive or visual regressions. It also cannot run
+  `next dev` because it lacks `ReadableStream.tee`, which forces a production build for every run.
+  Chrome remains the browser for the quality gate, WCAG checks and Lighthouse.
+- **Role kept for Lightpanda:** fast functional smoke tests of routes, forms and links. It is not a
+  replacement for the Chrome E2E.

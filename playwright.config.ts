@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const useLightpanda = process.env.E2E_BROWSER !== "chrome";
+const useLightpanda = process.env.E2E_BROWSER === "lightpanda";
 const baseURL = useLightpanda ? "http://localhost:3100" : "http://localhost:3000";
 const lightpanda = process.env.LIGHTPANDA_BIN ?? "lightpanda";
 

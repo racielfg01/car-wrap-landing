@@ -80,8 +80,8 @@ The success E2E records the URL passed to `window.open` instead of navigating to
 the test independent of the external service while still exercising the real form, schema and
 submit handler.
 
-> 2026-10-30: the default E2E browser is now Lightpanda; Chrome remains available through
-> `pnpm test:e2e:chrome`. See `lightpanda-e2e.md`.
+> 2026-10-30: `pnpm test:e2e` uses Chrome; Lightpanda is opt-in through
+> `pnpm test:e2e:lightpanda`. See `lightpanda-e2e.md`.
 
 ## Next
 
