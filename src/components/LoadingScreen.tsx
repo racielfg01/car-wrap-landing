@@ -4,9 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 
+const POSTER_DESKTOP = "/buggatti-desktop-poster.jpg";
+const POSTER_MOBILE = "/buggatti_movil-poster.jpg";
+
 /**
- * Full-screen black splash that hides once the hero video is ready to play
+ * Full-screen splash that hides once the hero video is ready to play
  * (or after a hard timeout / window load fallback), buying the clip load time.
+ *
+ * It paints the hero's own poster from the server HTML, so the first frame is
+ * the video preview — never a black stage — even before React hydrates. The
+ * <picture> art direction matches VideoCanvas without any JS: phones fetch the
+ * vertical poster, everyone else the 16:9 one.
  */
 export default function LoadingScreen() {
   const [visible, setVisible] = useState(true);
@@ -54,15 +62,35 @@ export default function LoadingScreen() {
     <AnimatePresence>
       {visible && (
         <motion.div
+          data-testid="loading-screen"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black"
+          className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-black"
         >
+          {/* The video preview, shipped in the SSR HTML. Same asset as the
+              <video poster>, so the browser reuses one cached 59 KB request. */}
+          <picture>
+            <source
+              media="(max-width: 768px), (pointer: coarse)"
+              srcSet={POSTER_MOBILE}
+            />
+            {/* Exact preloaded poster, art-directed without client JS. */}
+            <img
+              data-loading-poster
+              src={POSTER_DESKTOP}
+              alt=""
+              aria-hidden="true"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          </picture>
           <motion.div
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
+            className="relative z-10"
           >
             <Image
               src="/logo-transaprente.svg"

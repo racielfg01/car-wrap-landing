@@ -64,3 +64,38 @@ its own 768×1344 asset.
 
 The fallback is fixed. Video compression, lazy loading and TBT remain a separate performance
 change (see the speed audit).
+
+## Follow-up: the splash itself was black (2026-12-03)
+
+The poster fix covered the `<video>`, but the full-screen `LoadingScreen` still
+painted `bg-black` from the server HTML and only faded after client hydration.
+Throttled to 300 KB/s in Chrome, the viewport stayed black for ~7.3 s (mean
+luminance 0.0 in every frame) even though the poster arrived at 0.49 s. The
+splash exited on JS that was still downloading.
+
+Fix: the splash now renders the hero's own poster in the SSR HTML, with a
+`<picture>` media query that mirrors VideoCanvas
+(`(max-width: 768px), (pointer: coarse)` → mobile poster). It is the same 59 KB
+asset as the `<video poster>`, so no extra request; the logo sits on top.
+
+Evidence, same throttled run after the fix:
+
+| time | mean luminance | lit pixels | what is on screen |
+| ---- | -------------- | ---------- | ----------------- |
+| 0.64 s | 0.0 | 0% | poster still downloading |
+| 1.51 s | 89.4 | 98.7% | splash poster |
+| 8.15 s | 79.7 | 91.3% | hero poster after the splash |
+
+E2E (`e2e/hero-fallback.spec.ts`, client JS blocked so only the server HTML is
+on screen):
+
+- RED: 2 failed — no `[data-testid="loading-screen"]` element.
+- GREEN: desktop `currentSrc=/buggatti-desktop-poster.jpg`, mobile
+  `currentSrc=/buggatti_movil-poster.jpg`; Chrome also proves the poster pixels
+  are lit (mean 89.4, `naturalWidth > 0`). Lightpanda skips the pixel step
+  because it does not rasterize images; the DOM assertions still run.
+
+Gate: `pnpm lint`, `pnpm typecheck`, `pnpm test` (15 passed), `pnpm build`,
+`pnpm test:e2e` hero file (4 passed), `pnpm test:e2e:lightpanda` (6 passed).
+The dev-mode Chrome run keeps two pre-existing `quote.spec.ts` failures: they
+also fail on the untouched tree and pass in the production Lightpanda run.
